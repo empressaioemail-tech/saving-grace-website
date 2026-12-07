@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving Grace Christian Bible Fellowship | Georgetown, Texas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito+Sans:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a white page with wide margins. Large light serif headings, a formal script for
+   a few flourishes, gold ornaments and arched photo frames, purple for buttons, labels and one ribbon. */
+:root{
+  color-scheme: light;
+  --white:#ffffff;
+  --paper:#faf7f1;
+  --ink:#231a2e;
+  --muted:#675f70;
+  --purple:#4b2485;
+  --purple-soft:#6b3fa8;
+  --indigo:#2a1b5e;     /* the dark color in the logo */
+  --gold:#c9a13b;       /* rules and ornaments */
+  --gold-deep:#8f6f1e;  /* gold that must be read as text */
+  --gold-pale:#f3e7c4;
+  --line:#e9e3d8;
+  --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --script:"Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --sans:"Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.7 var(--sans)}
+img{max-width:100%;display:block}
+a{color:var(--purple)}
+a:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;margin:0;color:var(--ink)}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.label{font:700 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--purple)}
+.script{font-family:var(--script);font-weight:400;color:var(--purple);line-height:1}
+.orn{display:block;width:220px;height:16px;color:var(--gold);margin:26px auto}
+.orn.left{margin-left:0}
+.center{text-align:center}
+section{padding:112px 0}
+
+/* Buttons */
+.btn{display:inline-block;padding:15px 30px;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--purple);border-radius:2px}
+.btn-solid{background:var(--purple);color:var(--white)}
+.btn-solid:hover{background:var(--purple-soft);border-color:var(--purple-soft)}
+.btn-line{background:transparent;color:var(--purple)}
+.btn-line:hover{background:var(--purple);color:var(--white)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--indigo)}
+.btn-gold:hover{background:var(--gold-pale);border-color:var(--gold)}
+
+/* Header */
+.site-header{border-bottom:1px solid var(--line);background:var(--white)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .mark{height:58px;width:auto}
+.brand .word{height:50px;width:auto}
+.nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.nav a:hover{color:var(--purple)}
+.nav a.btn{padding:12px 20px}
+.nav a.btn-solid,.nav a.btn-solid:hover{color:var(--white)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 96px;text-align:center;
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 34%, rgba(243,231,196,.85), rgba(243,231,196,0) 70%),
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(107,63,168,.07), rgba(107,63,168,0) 72%),
+    var(--white)}
+.hero-cross{position:absolute;left:50%;top:26px;width:330px;height:506px;transform:translateX(-50%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.hero h1 .script{font-size:clamp(76px,11vw,138px);margin-bottom:-.12em;position:relative;z-index:1}
+.hero h1 .big{font:400 clamp(72px,11vw,148px)/.95 var(--serif);letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.hero .lead{font-size:20px;line-height:1.7;color:var(--muted);max-width:33em;margin:0 auto}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+
+/* Framed photos */
+.frame{position:relative}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);z-index:-1}
+.frame.arch img{border-radius:999px 999px 0 0}
+.frame.arch::after{border-radius:999px 999px 0 0}
+.hero-photo{margin-top:-28px;position:relative;z-index:1}
+.hero-photo .frame{aspect-ratio:16/8.2}
+.hero-photo img{object-position:50% 58%}
+
+/* Times strip */
+.times{padding:72px 0 0}
+.times-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.time{padding:34px 24px;text-align:center}
+.time + .time{border-left:1px solid var(--line)}
+.time h3{font-size:28px;margin:8px 0 4px}
+.time .when{font:700 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-variant-numeric:tabular-nums}
+.time small{display:block;font-size:14px;color:var(--muted)}
+
+/* Motto */
+.motto h2{font-size:clamp(34px,5vw,58px);line-height:1.15;font-weight:400;font-style:italic;max-width:17em;margin:18px auto 0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:72px}
+.pillar{text-align:center;padding:0 8px}
+.pillar .script{font-size:74px;display:block}
+.pillar .for{margin:6px 0 14px;color:var(--gold-deep)}
+.pillar p:last-child{color:var(--muted)}
+.trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:44px;align-items:end;margin-top:88px}
+.trio .frame{aspect-ratio:3/4}
+.trio .frame.mid{aspect-ratio:4/3.6}
+
+/* Anniversary */
+.anniv{padding:0}
+.anniv-frame{border:1px solid var(--gold);padding:8px;background:var(--white)}
+.anniv-inner{border:1px solid var(--gold);padding:64px 32px 68px;text-align:center;
+  background:radial-gradient(ellipse 50% 60% at 50% 38%, rgba(243,231,196,.7), rgba(243,231,196,0) 70%)}
+.anniv .script{font-size:clamp(54px,7vw,84px)}
+.wreath{position:relative;width:340px;height:317px;max-width:100%;margin:6px auto 0}
+.laurel{position:absolute;inset:0;width:100%;height:100%;color:var(--gold)}
+.wreath .num{position:absolute;left:0;right:0;top:92px;font:500 120px/1 var(--serif);color:var(--gold-deep)}
+.wreath .num sup{font:400 44px/1 var(--script);vertical-align:top;position:relative;top:10px;margin-left:2px;color:var(--purple)}
+.anniv h2{font-size:clamp(28px,3.8vw,42px);line-height:1.15;margin-top:6px}
+.anniv p:not(.script){max-width:34em;margin:0 auto;color:var(--muted)}
+.ribbon{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center;background:var(--purple);color:var(--white);border:2px solid var(--gold);border-radius:999px;padding:14px 34px;margin-top:28px;font:700 14px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 0 4px var(--white),0 0 0 5px var(--gold)}
+.ribbon i{width:1px;height:18px;background:var(--gold);display:block}
+.ribbon b{color:var(--gold-pale);font-weight:700}
+.anniv .btn{margin-top:34px}
+
+/* Split features */
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.split h2{font-size:clamp(34px,4.4vw,54px);line-height:1.08;margin-top:14px}
+.split .text{max-width:30em}
+.split p + p{margin-top:16px}
+.split .text > p:not(.label):not(.script){color:var(--muted)}
+.split .btn{margin-top:30px}
+.split .orn{margin-left:0}
+.split .frame{aspect-ratio:4/4.6;max-width:440px;width:100%;justify-self:center}
+.split .script.sig{font-size:46px;margin-top:22px;color:var(--purple)}
+.quiet{background:var(--paper)}
+
+/* Founder tribute */
+.tribute{padding-top:0}
+.tribute .years{font:700 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-top:10px}
+.tribute .script{font-size:clamp(44px,5.5vw,64px);margin-bottom:6px}
+.frame .ph{width:100%;height:100%;border-radius:999px 999px 0 0;background:var(--paper);border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* Verse card */
+.verse-card{border:1px solid var(--gold);padding:8px;max-width:460px;width:100%;justify-self:center}
+.verse-card .inner{border:1px solid var(--gold);padding:56px 36px;text-align:center;background:radial-gradient(ellipse 60% 55% at 50% 40%, rgba(243,231,196,.7), rgba(243,231,196,0) 72%)}
+.verse-card .script{font-size:64px}
+.verse-card .orn{margin:18px auto 22px}
+.verse-card .verse{font:italic 400 28px/1.35 var(--serif);color:var(--ink)}
+.verse-card .label{margin-top:20px;color:var(--gold-deep)}
+
+/* Sermons */
+.sermons .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.section-title{font-size:clamp(34px,4.6vw,56px);line-height:1.08;margin-top:12px}
+.videos{display:grid;grid-template-columns:1.55fr 1fr;gap:32px}
+.video{position:relative;display:block;text-decoration:none;color:var(--ink)}
+.video .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--indigo)}
+.video .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.video .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,94,0) 45%,rgba(42,27,94,.55))}
+.video .play{position:absolute;left:50%;top:50%;width:72px;height:72px;transform:translate(-50%,-50%);z-index:1}
+.video .play svg{width:100%;height:100%;display:block}
+.video h3{font-size:30px;margin-top:16px}
+.video .meta{color:var(--muted);font-size:15px}
+.video-list{display:grid;gap:0;align-content:start}
+.video-row{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.video-row:last-child{border-bottom:1px solid var(--line)}
+.video-row .thumb{position:relative;aspect-ratio:16/10;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.video-row .thumb svg{width:34px;height:34px}
+.video-row h3{font-size:22px;line-height:1.2}
+.video-row .meta{font-size:14px;color:var(--muted)}
+.sample{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* Ministries */
+.ministries{display:grid;grid-template-columns:repeat(2,1fr);gap:0 80px;margin-top:56px;text-align:left}
+.ministry{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:26px 0;border-top:1px solid var(--line)}
+.ministry h3{font-size:28px}
+.ministry .when{font:700 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--purple);white-space:nowrap;padding-top:12px}
+.ministry p{grid-column:1/-1;color:var(--muted);max-width:32em}
+.wide-photo{margin-top:64px}
+.wide-photo .frame{aspect-ratio:16/7.4}
+.wide-photo img{object-position:50% 40%}
+.caption{font-size:14px;color:var(--muted);margin-top:26px;text-align:center}
+
+/* Give */
+.give{background:var(--paper);text-align:center}
+.give .script{font-size:clamp(60px,8vw,96px)}
+.give h2{font-size:clamp(30px,4vw,46px);line-height:1.12;max-width:18em;margin:4px auto 0}
+.give .verse{font:italic 400 24px/1.4 var(--serif);color:var(--ink);margin-top:6px}
+.give .verse cite{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--gold-deep);margin-top:10px}
+.give .intro{max-width:34em;margin:0 auto;color:var(--muted)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;text-align:center}
+.way{background:var(--white);border:1px solid var(--line);border-top:2px solid var(--gold);padding:34px 26px 32px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.way h3{font-size:28px}
+.way > p:not(.label){color:var(--muted);font-size:16px;flex:1}
+.way .btn{margin-top:14px}
+.way strong{color:var(--ink)}
+
+/* Visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+.visit ul{margin:26px 0 0;padding:0;list-style:none}
+.visit li{padding:15px 0;border-top:1px solid var(--line);color:var(--muted)}
+.visit li:last-child{border-bottom:1px solid var(--line)}
+.find address{font:400 30px/1.3 var(--serif);font-style:normal;margin-top:22px}
+.find .phone{display:inline-block;font:500 30px/1.3 var(--serif);color:var(--purple);text-decoration:none;margin-top:8px}
+.find .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.find .frame{aspect-ratio:16/8}
+.find img{object-position:62% 50%}
+
+/* Shared form and card pieces */
+.field{display:grid;gap:6px;text-align:left}
+.field label,.field .lab{font:700 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea,.field select{font:400 16px/1.5 var(--sans);color:var(--ink);background:var(--white);border:1px solid #cfc7ba;border-radius:2px;padding:12px 14px;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--purple);outline-offset:1px;border-color:var(--purple)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted);text-align:left}
+.check input{margin-top:5px;accent-color:var(--purple);width:16px;height:16px}
+button.btn{cursor:pointer;font-family:var(--sans)}
+.note{font-size:14px;color:var(--muted)}
+.ok{font-size:15px;color:var(--purple);font-weight:600;min-height:1.6em}
+.tag{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--gold);color:var(--gold-deep);border-radius:999px;white-space:nowrap}
+.tag.purple{border-color:var(--purple);color:var(--purple)}
+
+/* Prayer */
+.prayer .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.prayer form{display:grid;gap:18px;margin-top:28px}
+.prayer .script{font-size:clamp(56px,7vw,84px)}
+.wall{border-top:1px solid var(--gold)}
+.wall-item{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center}
+.wall-item p.req{font:400 22px/1.35 var(--serif);color:var(--ink)}
+.wall-item .who{font-size:14px;color:var(--muted);grid-column:1}
+.pray-btn{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--white);color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:10px 16px;cursor:pointer;grid-row:1/3;grid-column:2;white-space:nowrap}
+.pray-btn[aria-pressed="true"]{background:var(--purple);color:var(--white)}
+
+/* Calendar */
+.cal-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:start;margin-top:48px;text-align:left}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-head h3{font-size:32px}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:40px;height:40px;border:1px solid var(--line);background:var(--white);color:var(--purple);font:400 20px/1 var(--serif);cursor:pointer;border-radius:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--gold);border-left:1px solid var(--line)}
+.cal-dow{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.cal-day{min-height:92px;padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;display:flex;flex-direction:column;gap:4px;background:var(--white)}
+.cal-day.out{background:var(--paper)}
+.cal-day .d{font:500 18px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.cal-day.today .d{color:var(--white);background:var(--purple);border-radius:999px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.cal-ev{font:600 11.5px/1.3 var(--sans);color:var(--purple);border-left:2px solid var(--gold);padding-left:6px;overflow-wrap:anywhere}
+.cal-ev.special{color:var(--white);background:var(--purple);border-left:0;padding:3px 6px;border-radius:2px}
+.upcoming h3{font-size:28px;padding-bottom:14px;border-bottom:1px solid var(--gold)}
+.up-item{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.up-date{text-align:center;border:1px solid var(--gold);padding:8px 4px}
+.up-date b{display:block;font:500 26px/1 var(--serif);color:var(--ink)}
+.up-date span{font:700 10px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+.up-item h4{margin:0;font:500 21px/1.2 var(--serif)}
+.up-item p{font-size:14px;color:var(--muted)}
+
+/* Community board */
+.board-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--line);background:var(--white);color:var(--muted);border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--purple);background:var(--purple);color:var(--white)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post{background:var(--white);border:1px solid var(--line);border-top:2px solid var(--gold);padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.post h3{font-size:25px;line-height:1.15}
+.post p{color:var(--muted);font-size:16px;flex:1}
+.post .by{font-size:13px;color:var(--muted);flex:0}
+.post-form{margin-top:40px;border:1px solid var(--gold);padding:8px;background:var(--white)}
+.post-form form{border:1px solid var(--gold);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.post-form .full{grid-column:1/-1}
+.post-form h3{font-size:30px}
+
+/* Staff area */
+#staff{display:none;min-height:100vh;background:var(--paper)}
+body.staff-on #staff{display:block}
+body.staff-on #public{display:none}
+.signin{max-width:440px;margin:0 auto;padding:96px 24px;text-align:center}
+.signin .card{background:var(--white);border:1px solid var(--gold);padding:8px;margin-top:28px}
+.signin .card > div{border:1px solid var(--gold);padding:40px 32px;display:grid;gap:18px}
+.signin img{height:150px;margin:0 auto}
+.signin h1{font-size:38px}
+.staff-app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--white);border-right:1px solid var(--line);padding:24px 0;display:flex;flex-direction:column;gap:4px}
+.side img{height:84px;margin:0 auto 20px}
+.side button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;font:600 14px/1.2 var(--sans);color:var(--ink);border-left:3px solid transparent}
+.side button:hover{color:var(--purple)}
+.side button[aria-current="page"]{color:var(--purple);border-left-color:var(--gold);background:var(--paper)}
+.side button:focus-visible{outline:2px solid var(--purple);outline-offset:-2px}
+.side .count{font:700 11px/1 var(--sans);background:var(--purple);color:var(--white);border-radius:999px;padding:4px 8px}
+.side .exit{margin-top:auto;padding:16px 24px;font-size:14px}
+.main{padding:40px 44px 72px;min-width:0}
+.main h1{font-size:42px}
+.main .sub{color:var(--muted);margin-top:4px}
+.panel{display:none}.panel.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
+.stat{background:var(--white);border:1px solid var(--line);border-top:2px solid var(--gold);padding:22px}
+.stat b{display:block;font:500 44px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font:700 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.box{background:var(--white);border:1px solid var(--line);padding:26px;margin-top:24px;overflow-x:auto}
+.box h2{font-size:28px;margin-bottom:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font:700 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--gold);white-space:nowrap}
+.tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .acts{display:flex;gap:8px;flex-wrap:wrap}
+.mini{font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--purple);background:var(--white);color:var(--purple);border-radius:2px;cursor:pointer;white-space:nowrap}
+.mini.solid{background:var(--purple);color:var(--white)}
+.mini.quiet{border-color:var(--line);color:var(--muted)}
+.row-form{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:14px;align-items:end}
+.modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:8px}
+.module{border:1px solid var(--line);padding:18px}
+.module h3{font-size:22px}
+.module p{font-size:14px;color:var(--muted)}
+.empty{color:var(--muted);padding:18px 12px}
+
+@media (max-width:900px){
+  .prayer .wrap,.cal-layout{grid-template-columns:1fr;gap:48px}
+  .board{grid-template-columns:1fr}
+  .post-form form{grid-template-columns:1fr;padding:22px}
+  .cal-day{min-height:70px;padding:5px}
+  .cal-ev{font-size:10px}
+  .staff-app{grid-template-columns:1fr}
+  .side{flex-direction:row;flex-wrap:wrap;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+  .side img{display:none}
+  .side button{padding:10px 12px;border-left:0;border-bottom:3px solid transparent;gap:8px}
+  .side button[aria-current="page"]{border-bottom-color:var(--gold)}
+  .side .exit{margin:0;padding:10px 12px}
+  .main{padding:28px 20px 56px}
+  .stats,.modules{grid-template-columns:1fr 1fr}
+  .row-form{grid-template-columns:1fr}
+}
+
+/* Charities */
+.charities{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;margin-top:48px;text-align:left}
+.charity{border:1px solid var(--line);border-top:2px solid var(--gold);padding:30px 28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--white)}
+.charity h3{font-size:32px;line-height:1.1}
+.charity p{color:var(--muted);font-size:16px}
+.charity .addr{color:var(--ink);font-size:15px;flex:1}
+.charity.open{border-style:dashed;border-top-style:dashed;border-top-width:1px;background:var(--paper)}
+.charity.open h3{color:var(--muted)}
+@media (max-width:900px){.charities{grid-template-columns:1fr}}
+
+/* Footer */
+footer{border-top:1px solid var(--gold);padding:72px 0 48px;text-align:center}
+footer .logo{height:190px;width:auto;margin:0 auto}
+footer .motto-line{font:italic 400 24px/1.4 var(--serif);color:var(--ink)}
+footer .facts{display:flex;gap:10px 40px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--muted)}
+footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  section{padding:80px 0}
+  .hero{padding:60px 0 80px}
+  .times-grid{grid-template-columns:1fr}
+  .time + .time{border-left:0;border-top:1px solid var(--line)}
+  .pillars{grid-template-columns:1fr;gap:40px;margin-top:52px}
+  .trio{grid-template-columns:1fr 1fr;gap:32px}
+  .trio .frame.mid{grid-column:1/-1;order:-1}
+  .split .wrap,.visit .wrap{grid-template-columns:1fr;gap:48px}
+  .videos,.ways,.ministries{grid-template-columns:1fr}
+  .brand .word{height:40px}.brand .mark{height:46px}
+  .nav{gap:16px 20px}
+  .frame::after{inset:10px -10px -10px 10px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 22px}
+  .ministry{grid-template-columns:1fr}
+  .ministry .when{padding-top:0}
+  .anniv-inner{padding:44px 16px 48px}
+  .ribbon i{display:none}
+  .video-row{grid-template-columns:96px 1fr}
+}
+</style>
+</head>
+<body>
+<div id="public">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Saving Grace Christian Bible Fellowship, home">
+      <img class="mark" src="logo/saving-grace-mark.svg" alt="">
+      <img class="word" src="logo/saving-grace-wordmark.svg" alt="Saving Grace Christian Bible Fellowship">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#sermons">Sermons</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#prayer">Prayer</a>
+      <a href="#community">Community</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-solid" href="#give">Give</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <svg class="hero-cross" viewBox="0 0 300 460" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A13B" stop-opacity=".34"/><stop offset=".55" stop-color="#C9A13B" stop-opacity=".2"/><stop offset="1" stop-color="#C9A13B" stop-opacity="0"/></linearGradient></defs><path fill="url(#cg)" d="M126 0h48v112h126v48H174v300h-48V160H0v-48h126z"/></svg>
+  <div class="wrap">
+    <p class="label">Georgetown, Texas</p>
+    <h1><span class="script">Welcome</span><span class="big">Home</span></h1>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <p class="lead">Saving Grace is a community of believers in Jesus where everyone is welcome. You do not have to have it together to walk in. We saved you a seat.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#visit">Join us Sunday</a>
+      <a class="btn btn-line" href="#sermons">Watch a sermon</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero-photo">
+  <div class="wrap">
+    <div class="frame"><img src="photos/worship.jpg" alt="The congregation standing in worship in the sanctuary"></div>
+  </div>
+</div>
+
+<div class="times">
+  <div class="wrap">
+    <div class="times-grid">
+      <div class="time"><p class="when">Sunday 11:00 AM</p><h3>Worship Service</h3><small>Children's Church at the same time</small></div>
+      <div class="time"><p class="when">Wednesday 7:00 PM</p><h3>Bible Study</h3><small>Open to all</small></div>
+      <div class="time"><p class="when">Thursday 7:00 PM</p><h3>F.A.R.M.</h3><small>Freedom Addiction Recovery Ministry</small></div>
+    </div>
+  </div>
+</div>
+
+<section class="motto center" id="about">
+  <div class="wrap">
+    <p class="label">Our motto</p>
+    <h2>Home for the Lost. Healing for the Wounded. Hope for Everyone.</h2>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="script">Home</span>
+        <p class="label for">For the lost</p>
+        <p>Whoever you are and wherever you have been, there is a seat for you here. We are a small church, so you will be known by name.</p>
+      </div>
+      <div class="pillar">
+        <span class="script">Healing</span>
+        <p class="label for">For the wounded</p>
+        <p>Life wounds people. We pray together, study together and walk with each other through it.</p>
+      </div>
+      <div class="pillar">
+        <span class="script">Hope</span>
+        <p class="label for">For everyone</p>
+        <p>We believe the grace of Jesus changes lives. We have watched it happen here for twenty years.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="frame arch"><img src="photos/ladies.jpg" alt="Two members smiling in the sanctuary aisle" style="object-position:50% 70%"></div>
+      <div class="frame mid"><img src="photos/pews.jpg" alt="Families seated in the pews during service" style="object-position:50% 45%"></div>
+      <div class="frame arch"><img src="photos/meal.jpg" alt="Members sharing a meal in the fellowship hall" style="object-position:50% 62%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="anniv" id="anniversary">
+  <div class="wrap">
+    <div class="anniv-frame"><div class="anniv-inner">
+      <p class="script">Save the Date</p>
+      <div class="wreath" aria-hidden="true"><svg class="laurel" viewBox="-150 -140 300 280" aria-hidden="true" fill="currentColor"><g transform="scale(1 1)"><path d="M-28.5 114.5A118 118 0 0 1 -32.5 -113.4" fill="none" stroke="currentColor" stroke-width="2"/><path transform="translate(-40.4 110.9) rotate(-122.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-40.4 110.9) rotate(-198.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 97.8) rotate(-108.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 97.8) rotate(-184.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 79.0) rotate(-94.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 79.0) rotate(-170.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 55.4) rotate(-80.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 55.4) rotate(-156.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 28.5) rotate(-66.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 28.5) rotate(-142.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-118.0 -0.0) rotate(-52.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-118.0 -0.0) rotate(-128.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 -28.5) rotate(-38.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 -28.5) rotate(-114.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 -55.4) rotate(-24.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 -55.4) rotate(-100.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 -79.0) rotate(-10.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 -79.0) rotate(-86.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 -97.8) rotate(4.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 -97.8) rotate(-72.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-40.4 -110.9) rotate(18.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-40.4 -110.9) rotate(-58.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/></g><g transform="scale(-1 1)"><path d="M-28.5 114.5A118 118 0 0 1 -32.5 -113.4" fill="none" stroke="currentColor" stroke-width="2"/><path transform="translate(-40.4 110.9) rotate(-122.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-40.4 110.9) rotate(-198.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 97.8) rotate(-108.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 97.8) rotate(-184.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 79.0) rotate(-94.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 79.0) rotate(-170.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 55.4) rotate(-80.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 55.4) rotate(-156.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 28.5) rotate(-66.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 28.5) rotate(-142.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-118.0 -0.0) rotate(-52.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-118.0 -0.0) rotate(-128.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 -28.5) rotate(-38.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-114.5 -28.5) rotate(-114.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 -55.4) rotate(-24.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-104.2 -55.4) rotate(-100.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 -79.0) rotate(-10.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-87.7 -79.0) rotate(-86.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 -97.8) rotate(4.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-66.0 -97.8) rotate(-72.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-40.4 -110.9) rotate(18.0) scale(1.0)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/><path transform="translate(-40.4 -110.9) rotate(-58.0) scale(0.92)" d="M0 0C7 -9 21 -9 30 0C21 9 7 9 0 0Z"/></g></svg><div class="num">20<sup>th</sup></div></div>
+      <h2>Celebrating our church's 20th anniversary</h2>
+      <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <p>Join us as we give thanks for twenty years of saving grace in Georgetown. Our guest church is Rising Star Baptist Church with Rev. Royal Johnson, with music from the Saving Grace Praise Team.</p>
+      <div><div class="ribbon"><span>Sunday, <b>December 13, 2026</b></span><i></i><span><b>3:00 PM</b></span><i></i><span>411 S. College St.</span></div></div>
+      <a class="btn btn-line" href="#visit">Get directions</a>
+    </div></div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="wrap">
+    <div class="frame arch"><img src="photos/pastor.jpg" alt="Rev. Harriett Jones, Pastor" style="object-position:50% 30%"></div>
+    <div class="text">
+      <p class="label">Our pastor</p>
+      <h2>Rev. Harriett Jones</h2>
+      <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <p>Saving Grace was founded by Rev. Leroy Jones Jr. and is led today by Pastor Harriett Jones.</p>
+      <p>Sample text. A short welcome in the pastor's own words goes here: what a first time visitor can expect, and why this church exists.</p>
+      <p class="script sig">Pastor Jones</p>
+      <a class="btn btn-line" href="#visit">Plan your visit</a>
+    </div>
+  </div>
+</section>
+
+<section class="split tribute" id="founder">
+  <div class="wrap">
+    <div class="text">
+      <p class="script">In loving memory</p>
+      <p class="label">Our founder</p>
+      <h2>Rev. Leroy Jones Jr.</h2>
+      <p class="years">Founder and first Senior Pastor, 2005 to 2015</p>
+      <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <p>Saving Grace began with Rev. Leroy Jones Jr. He answered the call to ministry in 1996, and in 2005 he and his wife Harriett founded this church in Georgetown. He served as Senior Pastor until he went home to be with the Lord in July 2015.</p>
+      <p>Before the pulpit he was a pioneering engineer. He was one of the original engineers at Compaq, spent eighteen years at Dell, earned ten U.S. patents and was twice named Black Engineer of the Year.</p>
+      <p>The church he planted still carries his heart: a home for the lost, healing for the wounded and hope for everyone.</p>
+      <p class="sample">Draft text for the family to review.</p>
+    </div>
+    <div class="frame arch"><div class="ph">Portrait of Rev. Leroy Jones Jr. goes here</div></div>
+  </div>
+</section>
+
+<section class="sermons quiet" id="sermons">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Sermons</p>
+        <h2 class="section-title">Watch the message</h2>
+      </div>
+      <a class="btn btn-line" href="https://www.facebook.com/savinggcbfellowship/">All videos</a>
+    </div>
+    <div class="videos">
+      <a class="video" href="https://www.facebook.com/savinggcbfellowship/">
+        <div class="shot"><img src="photos/preacher.jpg" alt="A message being preached from the pulpit at Saving Grace"><span class="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span></div>
+        <h3>Latest Sunday message</h3>
+        <p class="meta">Sample tile. The newest sermon video plays here.</p>
+      </a>
+      <div class="video-list">
+        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
+        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
+        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
+        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="split flip" id="farm">
+  <div class="wrap">
+    <div class="text">
+      <p class="label">Thursdays at 7:00 PM</p>
+      <h2>Freedom from addiction starts with one Thursday night.</h2>
+      <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <p>F.A.R.M. is our Freedom Addiction Recovery Ministry. It is open to anyone who is struggling and anyone who loves someone who is.</p>
+      <p>No sign up. No cost. Come as you are.</p>
+      <a class="btn btn-solid" href="#visit">Find help</a>
+    </div>
+    <div class="verse-card"><div class="inner">
+      <p class="script">Free indeed</p>
+      <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <p class="verse">If the Son therefore shall make you free, ye shall be free indeed.</p>
+      <p class="label">John 8:36</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="center" id="ministries" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">Ministries</p>
+    <h2 class="section-title">A place for you and your family</h2>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <div class="ministries">
+      <div class="ministry"><h3>Worship and Praise Team</h3><span class="when">Sunday 11:00 AM</span><p>Sunday worship led by the Saving Grace Praise Team.</p></div>
+      <div class="ministry"><h3>Children's Church</h3><span class="when">Sunday 11:00 AM</span><p>Kids have their own service during Sunday worship.</p></div>
+      <div class="ministry"><h3>Bible Studies</h3><span class="when">Wednesday 7:00 PM</span><p>Midweek study of Scripture, open to all.</p></div>
+      <div class="ministry"><h3>Community Outreach</h3><span class="when">Through the year</span><p>We show up for our neighbors, from Community Day with local police to hosting events for men.</p></div>
+    </div>
+    <div class="wide-photo"><div class="frame"><img src="photos/choir.jpg" alt="The Saving Grace choir singing on stage in purple shirts"></div></div>
+    <p class="caption">The Saving Grace choir, singing as guests at another church.</p>
+  </div>
+</section>
+
+<section class="give" id="give">
+  <div class="wrap">
+    <p class="label">Tithes and offerings</p>
+    <p class="script">Give</p>
+    <p class="verse">God loveth a cheerful giver.<cite>2 Corinthians 9:7</cite></p>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <p class="intro">Thank you for giving. Every gift supports worship, Children's Church, the recovery ministry and outreach here in Georgetown.</p>
+    <div class="ways">
+      <div class="way">
+        <p class="label">Online</p>
+        <h3>Give online</h3>
+        <p>Give your tithe or offering securely from your phone or computer, one time or on a schedule.</p>
+        <a class="btn btn-solid" href="#give">Give now</a>
+      </div>
+      <div class="way">
+        <p class="label">In person</p>
+        <h3>On Sunday</h3>
+        <p>Bring your tithe or offering to worship. <strong>Sundays at 11:00 AM.</strong></p>
+        <a class="btn btn-line" href="#visit">Service times</a>
+      </div>
+      <div class="way">
+        <p class="label">By mail</p>
+        <h3>Send a gift</h3>
+        <p>Saving Grace Christian Bible Fellowship<br><strong>411 S. College St.<br>Georgetown, TX 78626</strong></p>
+      </div>
+    </div>
+    <p class="sample">Sample section. The Give now button will connect to the giving service the church chooses.</p>
+  </div>
+</section>
+
+<section class="center" id="calendar" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="label">Calendar</p>
+    <h2 class="section-title">What is happening at Saving Grace</h2>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <div class="cal-layout">
+      <div>
+        <div class="cal-head">
+          <h3 id="cal-title">Calendar</h3>
+          <div class="cal-nav"><button type="button" id="cal-prev" aria-label="Previous month">&lsaquo;</button><button type="button" id="cal-next" aria-label="Next month">&rsaquo;</button></div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="upcoming">
+        <h3>Coming up</h3>
+        <div id="cal-upcoming"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prayer" id="prayer">
+  <div class="wrap">
+    <div>
+      <p class="label">Prayer requests</p>
+      <p class="script">How can we pray?</p>
+      <p class="note" style="font-size:17px;margin-top:10px">Share a request and our prayer team will lift it up this week. You choose whether it appears on the prayer wall or stays with the pastors.</p>
+      <form id="prayer-form">
+        <div class="field"><label for="pr-name">Your name (optional)</label><input id="pr-name" type="text" autocomplete="off" maxlength="60"></div>
+        <div class="field"><label for="pr-text">Your request</label><textarea id="pr-text" required maxlength="400"></textarea></div>
+        <label class="check"><input id="pr-private" type="checkbox"><span>Keep this private. Only the pastors and prayer team will see it.</span></label>
+        <div><button class="btn btn-solid" type="submit">Send request</button></div>
+        <p class="ok" id="pr-ok" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px"><h2 style="font-size:36px">Prayer wall</h2><span class="tag">Sample entries</span></div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </div>
+</section>
+
+<section class="quiet" id="community">
+  <div class="wrap">
+    <div class="board-top">
+      <div>
+        <p class="label">Community board</p>
+        <h2 class="section-title">Neighbors helping neighbors</h2>
+        <p class="note" style="margin-top:8px;font-size:17px;max-width:34em">Something to give away, a need, a skill to offer. Post it here and let the church family help.</p>
+      </div>
+      <span class="tag">Sample posts</span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter posts"></div>
+    <div class="board" id="board" style="margin-top:24px"></div>
+    <div class="post-form">
+      <form id="post-form">
+        <h3 class="full">Post to the board</h3>
+        <div class="field"><label for="po-cat">Type</label><select id="po-cat"><option>Giving away</option><option>Need</option><option>Service</option><option>Announcement</option></select></div>
+        <div class="field"><label for="po-name">Your name</label><input id="po-name" type="text" required maxlength="60" autocomplete="off"></div>
+        <div class="field full"><label for="po-title">Title</label><input id="po-title" type="text" required maxlength="70"></div>
+        <div class="field full"><label for="po-body">Details</label><textarea id="po-body" required maxlength="300" style="min-height:90px"></textarea></div>
+        <div class="full" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button class="btn btn-solid" type="submit">Submit for review</button><p class="ok" id="po-ok" role="status"></p></div>
+        <p class="note full">Church staff review every post before it goes up.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="center" id="charities">
+  <div class="wrap">
+    <p class="label">Beyond our walls</p>
+    <h2 class="section-title">Charities we love and support</h2>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <p class="note" style="font-size:17px;max-width:34em;margin:0 auto">These neighbors do good work in our community. We give, we volunteer, and we invite you to join us.</p>
+    <div class="charities">
+      <article class="charity">
+        <span class="tag purple">Georgetown, Texas</span>
+        <h3>The Caring Place</h3>
+        <p>Serving Georgetown and northern Williamson County since 1985, The Caring Place helps families in crisis with food, basic needs and financial assistance.</p>
+        <p class="addr">2000 Railroad Ave., Georgetown, TX 78626<br>(512) 943-0700</p>
+        <a class="btn btn-line" href="https://www.caringplacetx.org/">Visit their website</a>
+      </article>
+      <article class="charity open">
+        <span class="tag">Open spot</span>
+        <h3>Charity name</h3>
+        <p>A short line about who they serve and how Saving Grace supports them.</p>
+      </article>
+      <article class="charity open">
+        <span class="tag">Open spot</span>
+        <h3>Charity name</h3>
+        <p>A short line about who they serve and how Saving Grace supports them.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <p class="label">Plan your visit</p>
+      <h2 class="section-title">Your first Sunday should be easy</h2>
+      <ul>
+        <li>Worship starts at 11:00 AM on Sunday.</li>
+        <li>Children's Church runs at the same time.</li>
+        <li>Wear what you are comfortable in.</li>
+        <li>Look for the purple sign and the yellow building on South College Street.</li>
+      </ul>
+    </div>
+    <div class="find">
+      <div class="frame"><img src="photos/exterior.jpg" alt="The Saving Grace sign and yellow church building on South College Street"></div>
+      <address>411 S. College St.<br>Georgetown, TX 78626</address>
+      <a class="phone" href="tel:+15128694111">(512) 869-4111</a>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=411+S+College+St+Georgetown+TX+78626">Get directions</a>
+        <a class="btn btn-line" href="https://www.facebook.com/savinggcbfellowship/">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo/saving-grace-logo.svg" alt="Saving Grace Christian Bible Fellowship">
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <p class="motto-line">Home for the Lost. Healing for the Wounded. Hope for Everyone.</p>
+    <div class="facts" style="margin-top:28px">
+      <span>Sunday Worship 11:00 AM</span>
+      <span>Wednesday Bible Study 7:00 PM</span>
+      <span>Thursday F.A.R.M. 7:00 PM</span>
+    </div>
+    <div class="facts">
+      <span>411 S. College St., Georgetown, TX 78626</span>
+      <span>(512) 869-4111</span>
+    </div>
+    <p class="fine">Rev. Harriett Jones, Pastor. Rev. Leroy Jones Jr., Founder. Sample page for review. <a href="#staff">Staff sign in</a></p>
+  </div>
+</footer>
+</div>
+
+<div id="staff">
+  <div class="signin" id="signin">
+    <img src="logo/saving-grace-logo.svg" alt="Saving Grace Christian Bible Fellowship">
+    <div class="card"><div>
+      <p class="label">Staff and volunteers</p>
+      <h1>Staff sign in</h1>
+      <p class="note">This is a working demo, so there is no password here. The real version signs each staff member in securely with their own account and role.</p>
+      <button class="btn btn-solid" type="button" id="enter-demo">Enter the demo</button>
+      <a href="#top" class="note">Back to the website</a>
+    </div></div>
+  </div>
+  <div class="staff-app" id="staff-app" hidden>
+    <nav class="side" aria-label="Staff sections">
+      <img src="logo/saving-grace-mark.svg" alt="">
+      <button type="button" data-panel="overview" aria-current="page">Overview</button>
+      <button type="button" data-panel="prayers">Prayer requests <span class="count" id="c-prayers">0</span></button>
+      <button type="button" data-panel="events">Calendar</button>
+      <button type="button" data-panel="posts">Community board <span class="count" id="c-posts">0</span></button>
+      <button type="button" data-panel="people">People</button>
+      <button type="button" data-panel="giving">Giving</button>
+      <a class="exit" href="#top">Back to the website</a>
+    </nav>
+    <div class="main">
+      <div class="panel on" id="p-overview">
+        <h1>Good to see you</h1>
+        <p class="sub">Here is what needs attention this week.</p>
+        <div class="stats">
+          <div class="stat"><b id="s-prayers">0</b><span>New prayer requests</span></div>
+          <div class="stat"><b id="s-posts">0</b><span>Posts to review</span></div>
+          <div class="stat"><b id="s-events">0</b><span>Events this month</span></div>
+          <div class="stat"><b id="s-wall">0</b><span>On the prayer wall</span></div>
+        </div>
+        <div class="box">
+          <h2>What this system can grow into</h2>
+          <div class="modules">
+            <div class="module"><span class="tag purple">In this demo</span><h3>Prayer requests</h3><p>Public and private requests, a review queue and a prayer wall.</p></div>
+            <div class="module"><span class="tag purple">In this demo</span><h3>Calendar</h3><p>Weekly services plus one time events, shown on the website.</p></div>
+            <div class="module"><span class="tag purple">In this demo</span><h3>Community board</h3><p>Member posts with staff approval before anything is public.</p></div>
+            <div class="module"><span class="tag">Next</span><h3>People and families</h3><p>Member directory, visitor follow up, households, birthdays.</p></div>
+            <div class="module"><span class="tag">Next</span><h3>Online giving</h3><p>Tithes, funds, recurring gifts and year end statements.</p></div>
+            <div class="module"><span class="tag">Next</span><h3>Sermon library</h3><p>Video and audio archive by date, speaker and series, plus live stream.</p></div>
+            <div class="module"><span class="tag">Later</span><h3>Volunteers and teams</h3><p>Schedules for ushers, praise team, Children's Church.</p></div>
+            <div class="module"><span class="tag">Later</span><h3>Check in</h3><p>Attendance and secure child check in for Children's Church.</p></div>
+            <div class="module"><span class="tag">Next</span><h3>Mobile app</h3><p>Sermons, giving, prayer, calendar and the board on a phone, with notifications.</p></div>
+            <div class="module"><span class="tag">Later</span><h3>Messages</h3><p>Text and email to the whole church or one group.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="p-prayers">
+        <h1>Prayer requests</h1>
+        <p class="sub">Approve a request to place it on the public prayer wall. Private requests never appear on the website.</p>
+        <div class="box"><table class="tbl"><thead><tr><th>Received</th><th>From</th><th>Request</th><th>Status</th><th>Actions</th></tr></thead><tbody id="t-prayers"></tbody></table></div>
+      </div>
+      <div class="panel" id="p-events">
+        <h1>Calendar</h1>
+        <p class="sub">Weekly services repeat on their own. Add one time events here and they appear on the website.</p>
+        <div class="box">
+          <h2>Add an event</h2>
+          <form class="row-form" id="event-form">
+            <div class="field"><label for="ev-title">Event</label><input id="ev-title" type="text" required maxlength="60"></div>
+            <div class="field"><label for="ev-date">Date</label><input id="ev-date" type="date" required></div>
+            <div class="field"><label for="ev-time">Time</label><input id="ev-time" type="text" placeholder="6:00 PM" required maxlength="20"></div>
+            <button class="btn btn-solid" type="submit">Add</button>
+          </form>
+        </div>
+        <div class="box"><table class="tbl"><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Type</th><th></th></tr></thead><tbody id="t-events"></tbody></table></div>
+      </div>
+      <div class="panel" id="p-posts">
+        <h1>Community board</h1>
+        <p class="sub">Nothing is public until a staff member approves it.</p>
+        <div class="box"><table class="tbl"><thead><tr><th>Type</th><th>Post</th><th>From</th><th>Status</th><th>Actions</th></tr></thead><tbody id="t-posts"></tbody></table></div>
+      </div>
+      <div class="panel" id="p-people">
+        <h1>People</h1>
+        <p class="sub">Placeholder rows that show the layout. No real member records are loaded.</p>
+        <div class="box"><table class="tbl"><thead><tr><th>Name</th><th>Household</th><th>Role</th><th>Groups</th><th>Last attended</th></tr></thead><tbody>
+          <tr><td>Sample Member One</td><td>Sample household A</td><td>Member</td><td>Praise Team</td><td>Sample date</td></tr>
+          <tr><td>Sample Member Two</td><td>Sample household A</td><td>Member</td><td>Children's Church volunteer</td><td>Sample date</td></tr>
+          <tr><td>Sample Visitor</td><td>Sample household B</td><td>First time visitor</td><td>Needs follow up</td><td>Sample date</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel" id="p-giving">
+        <h1>Giving</h1>
+        <p class="sub">Placeholder layout. Real figures appear once a giving service is connected.</p>
+        <div class="box"><table class="tbl"><thead><tr><th>Week of</th><th>Fund</th><th>Method</th><th class="num">Gifts</th><th class="num">Total</th></tr></thead><tbody>
+          <tr><td>Sample week</td><td>Tithes and offerings</td><td>Online</td><td class="num">Sample</td><td class="num">Sample</td></tr>
+          <tr><td>Sample week</td><td>Tithes and offerings</td><td>Sunday plate</td><td class="num">Sample</td><td class="num">Sample</td></tr>
+          <tr><td>Sample week</td><td>Building fund</td><td>Online</td><td class="num">Sample</td><td class="num">Sample</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function h(tag,attrs,kids){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='on'){for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev])}else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+  var uid=100;
+  var state={
+    prayers:[
+      {id:1,name:'A church member',text:'Please pray for my mother as she recovers from surgery.',status:'wall',prayed:14,when:'Sample'},
+      {id:2,name:'A visitor',text:'Pray for my son to find his way back home.',status:'wall',prayed:22,when:'Sample'},
+      {id:3,name:'Anonymous',text:'Thankful for one year free from addiction. Pray I keep walking.',status:'wall',prayed:31,when:'Sample'},
+      {id:4,name:'Sample member',text:'Sample request waiting for review.',status:'new',prayed:0,when:'Sample'},
+      {id:5,name:'Sample member',text:'Sample private request. Only staff can read this.',status:'private',prayed:0,when:'Sample'}
+    ],
+    posts:[
+      {id:11,cat:'Giving away',title:'Twin bed frame and mattress',body:'Clean and in good shape. Free to a family who can use it. Can help deliver in Georgetown.',by:'Sample member',status:'live'},
+      {id:12,cat:'Need',title:'Ride to Sunday service',body:'Looking for a ride to the 11:00 AM service from the east side of town.',by:'Sample member',status:'live'},
+      {id:13,cat:'Service',title:'Yard work for seniors',body:'Happy to mow and trim for any senior in the church, no charge.',by:'Sample member',status:'live'},
+      {id:14,cat:'Giving away',title:'Winter coats, kids sizes',body:'Several gently used coats, sizes 6 to 12.',by:'Sample member',status:'live'},
+      {id:15,cat:'Need',title:'Help moving a couch',body:'Need two strong backs for about thirty minutes on Saturday.',by:'Sample member',status:'live'},
+      {id:16,cat:'Announcement',title:'Sample announcement',body:'Church wide notices from staff appear here.',by:'Church office',status:'live'},
+      {id:17,cat:'Service',title:'Sample post waiting for review',body:'This one has not been approved yet, so the public does not see it.',by:'Sample member',status:'pending'}
+    ],
+    events:[{id:21,date:'2026-12-13',time:'3:00 PM',title:'20th Anniversary Service',special:true}],
+    weekly:[{dow:0,time:'11:00 AM',title:'Worship Service'},{dow:3,time:'7:00 PM',title:'Bible Study'},{dow:4,time:'7:00 PM',title:'F.A.R.M.'}],
+    filter:'All'
+  };
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function eventsOn(d){var k=key(d),out=[];state.events.forEach(function(e){if(e.date===k)out.push(e)});state.weekly.forEach(function(w){if(w.dow===d.getDay())out.push(w)});return out}
+  var today=new Date();today.setHours(0,0,0,0);
+  var view=new Date(today.getFullYear(),today.getMonth(),1);
+
+  function renderCal(){
+    $('cal-title').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
+    var g=$('cal-grid');g.textContent='';
+    DOW.forEach(function(d){g.appendChild(h('div',{class:'cal-dow',text:d}))});
+    var start=new Date(view);start.setDate(1-view.getDay());
+    for(var i=0;i<42;i++){
+      var d=new Date(start);d.setDate(start.getDate()+i);
+      if(i>=35&&d.getMonth()!==view.getMonth())break;
+      var cell=h('div',{class:'cal-day'+(d.getMonth()!==view.getMonth()?' out':'')+(d.getTime()===today.getTime()?' today':'')},[h('span',{class:'d',text:String(d.getDate())})]);
+      if(d.getMonth()===view.getMonth())eventsOn(d).forEach(function(e){cell.appendChild(h('span',{class:'cal-ev'+(e.date?' special':''),text:e.time.replace(':00','')+' '+e.title}))});
+      g.appendChild(cell);
+    }
+    var up=$('cal-upcoming');up.textContent='';var n=0;
+    for(var j=0;j<120&&n<6;j++){
+      var dd=new Date(today);dd.setDate(today.getDate()+j);
+      eventsOn(dd).forEach(function(e){if(n>=6)return;n++;
+        up.appendChild(h('div',{class:'up-item'},[
+          h('div',{class:'up-date'},[h('span',{text:MONTHS[dd.getMonth()].slice(0,3)}),h('b',{text:String(dd.getDate())})]),
+          h('div',null,[h('h4',{text:e.title}),h('p',{text:DOW[dd.getDay()]+' at '+e.time})])]));
+      });
+    }
+  }
+  function renderWall(){
+    var w=$('wall');w.textContent='';
+    state.prayers.filter(function(p){return p.status==='wall'}).forEach(function(p){
+      var b=h('button',{class:'pray-btn',type:'button','aria-pressed':p.mine?'true':'false',text:(p.mine?'Praying':'I prayed')+' · '+p.prayed,on:{click:function(){p.mine=!p.mine;p.prayed+=p.mine?1:-1;renderWall()}}});
+      w.appendChild(h('div',{class:'wall-item'},[h('p',{class:'req',text:p.text}),h('p',{class:'who',text:p.name}),b]));
+    });
+  }
+  var CATS=['All','Giving away','Need','Service','Announcement'];
+  function renderBoard(){
+    var c=$('chips');c.textContent='';
+    CATS.forEach(function(k){c.appendChild(h('button',{class:'chip',type:'button','aria-pressed':state.filter===k?'true':'false',text:k==='Need'?'Needs':k==='Service'?'Services':k==='Announcement'?'Announcements':k,on:{click:function(){state.filter=k;renderBoard()}}}))});
+    var b=$('board');b.textContent='';
+    var list=state.posts.filter(function(p){return p.status==='live'&&(state.filter==='All'||p.cat===state.filter)});
+    list.forEach(function(p){b.appendChild(h('article',{class:'post'},[h('div',null,[h('span',{class:'tag'+(p.cat==='Need'?' purple':''),text:p.cat})]),h('h3',{text:p.title}),h('p',{text:p.body}),h('p',{class:'by',text:'Posted by '+p.by})]))});
+    if(!list.length)b.appendChild(h('p',{class:'empty',text:'Nothing posted in this category yet.'}));
+  }
+  function mini(text,cls,fn){return h('button',{class:'mini '+(cls||''),type:'button',text:text,on:{click:fn}})}
+  var PSTAT={new:'New',wall:'On the wall',private:'Private',done:'Prayed for'};
+  function renderStaff(){
+    var np=state.prayers.filter(function(p){return p.status==='new'}).length;
+    var pp=state.posts.filter(function(p){return p.status==='pending'}).length;
+    $('c-prayers').textContent=np;$('s-prayers').textContent=np;$('c-posts').textContent=pp;$('s-posts').textContent=pp;
+    $('s-wall').textContent=state.prayers.filter(function(p){return p.status==='wall'}).length;
+    var cnt=0,d=new Date(today.getFullYear(),today.getMonth(),1);while(d.getMonth()===today.getMonth()){cnt+=eventsOn(d).length;d.setDate(d.getDate()+1)}
+    $('s-events').textContent=cnt;
+    var tp=$('t-prayers');tp.textContent='';
+    state.prayers.slice().reverse().forEach(function(p){
+      var acts=h('div',{class:'acts'});
+      if(p.status==='new'){acts.appendChild(mini('Approve for wall','solid',function(){p.status='wall';all()}));acts.appendChild(mini('Keep private','',function(){p.status='private';all()}))}
+      if(p.status==='wall')acts.appendChild(mini('Take off wall','',function(){p.status='private';all()}));
+      if(p.status!=='done')acts.appendChild(mini('Mark prayed for','quiet',function(){p.status='done';all()}));
+      tp.appendChild(h('tr',null,[h('td',{text:p.when}),h('td',{text:p.name}),h('td',{text:p.text}),h('td',null,[h('span',{class:'tag'+(p.status==='new'?' purple':''),text:PSTAT[p.status]})]),h('td',null,[acts])]));
+    });
+    var te=$('t-events');te.textContent='';
+    state.events.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(e){
+      te.appendChild(h('tr',null,[h('td',{text:e.date}),h('td',{text:e.time}),h('td',{text:e.title}),h('td',{text:'One time'}),h('td',null,[mini('Remove','quiet',function(){state.events=state.events.filter(function(x){return x!==e});all()})])]));
+    });
+    state.weekly.forEach(function(w){te.appendChild(h('tr',null,[h('td',{text:'Every '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][w.dow]}),h('td',{text:w.time}),h('td',{text:w.title}),h('td',{text:'Weekly'}),h('td')]))});
+    var tb=$('t-posts');tb.textContent='';
+    state.posts.slice().reverse().forEach(function(p){
+      var acts=h('div',{class:'acts'});
+      if(p.status==='pending')acts.appendChild(mini('Approve','solid',function(){p.status='live';all()}));
+      acts.appendChild(mini('Remove','quiet',function(){state.posts=state.posts.filter(function(x){return x!==p});all()}));
+      tb.appendChild(h('tr',null,[h('td',{text:p.cat}),h('td',null,[h('strong',{text:p.title}),h('div',{class:'note',text:p.body})]),h('td',{text:p.by}),h('td',null,[h('span',{class:'tag'+(p.status==='pending'?' purple':''),text:p.status==='pending'?'Waiting':'Live'})]),h('td',null,[acts])]));
+    });
+  }
+  function all(){renderCal();renderWall();renderBoard();renderStaff()}
+
+  $('cal-prev').addEventListener('click',function(){view.setMonth(view.getMonth()-1);renderCal()});
+  $('cal-next').addEventListener('click',function(){view.setMonth(view.getMonth()+1);renderCal()});
+  $('prayer-form').addEventListener('submit',function(ev){ev.preventDefault();
+    var t=$('pr-text').value.trim();if(!t)return;
+    var priv=$('pr-private').checked;
+    state.prayers.push({id:++uid,name:$('pr-name').value.trim()||'Anonymous',text:t,status:priv?'private':'new',prayed:0,when:'Just now'});
+    ev.target.reset();
+    $('pr-ok').textContent=priv?'Received. Only the pastors and prayer team will see it. (Demo: it is now in the staff area.)':'Received. It will appear on the wall once staff approve it. (Demo: approve it in the staff area.)';
+    all()});
+  $('post-form').addEventListener('submit',function(ev){ev.preventDefault();
+    state.posts.push({id:++uid,cat:$('po-cat').value,title:$('po-title').value.trim(),body:$('po-body').value.trim(),by:$('po-name').value.trim(),status:'pending'});
+    ev.target.reset();$('po-ok').textContent='Sent for review. (Demo: approve it in the staff area.)';all()});
+  $('event-form').addEventListener('submit',function(ev){ev.preventDefault();
+    state.events.push({id:++uid,date:$('ev-date').value,time:$('ev-time').value.trim(),title:$('ev-title').value.trim()});
+    var p=$('ev-date').value.split('-');view=new Date(+p[0],+p[1]-1,1);ev.target.reset();all()});
+  $('enter-demo').addEventListener('click',function(){$('signin').hidden=true;$('staff-app').hidden=false;window.scrollTo(0,0)});
+  Array.prototype.forEach.call(document.querySelectorAll('.side button'),function(b){b.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.side button'),function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','page');
+    Array.prototype.forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.remove('on')});$('p-'+b.getAttribute('data-panel')).classList.add('on')})});
+  function route(){
+    var staff=location.hash==='#staff';
+    document.body.classList.toggle('staff-on',staff);
+    if(staff){window.scrollTo(0,0)}
+    else if(location.hash.length>1){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+  }
+  window.addEventListener('hashchange',route);
+  all();route();
+})();
+</script>
+
+</body>
+</html>
