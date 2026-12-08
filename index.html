@@ -370,6 +370,51 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
   .ribbon i{display:none}
   .video-row{grid-template-columns:96px 1fr}
 }
+
+/* About: story, mission acrostic, faith */
+.motto .story,.motto .mission,.motto .faith{max-width:44em;margin:56px auto 0;text-align:left}
+.motto .story p:not(.label),.motto .faith p:not(.label){color:var(--muted);margin-top:14px}
+.motto .story .label,.motto .mission .label,.motto .faith .label{text-align:center}
+.acrostic{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.acrostic li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:baseline}
+.acrostic li.gap{margin-top:18px}
+.acrostic .ini{font:500 34px/1 var(--serif);color:var(--purple);text-align:center}
+.acrostic p{color:var(--muted)}
+.acrostic b{color:var(--ink);font-weight:700}
+.ref{color:var(--gold-deep);font-size:.9em;font-style:italic}
+.faith p:not(.label){font:italic 400 21px/1.55 var(--serif);color:var(--ink) !important;text-align:center}
+/* Founder testimony */
+.testimony{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.testimony summary{cursor:pointer;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.testimony p{color:var(--muted);margin-top:14px}
+/* Sermon embed */
+.video .shot.embed::after{display:none}
+.video .shot.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .meta a{color:var(--purple)}
+/* Gallery */
+.gallery{text-align:center}
+.gallery .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0 32px}
+.gallery .tab{font:700 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--gold);background:var(--white);color:var(--purple);border-radius:999px;cursor:pointer}
+.gallery .tab.on{background:var(--purple);color:var(--white);border-color:var(--purple)}
+.gallery .grid{display:none;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.gallery .grid.on{display:grid}
+.gallery .grid a{display:block;aspect-ratio:1;overflow:hidden;background:var(--paper)}
+.gallery .grid img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery .grid a:hover img{transform:scale(1.04)}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,12,36,.92);display:flex;align-items:center;justify-content:center}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:88vw;max-height:86vh;box-shadow:0 0 0 1px var(--gold)}
+.lightbox button{position:absolute;background:none;border:0;color:#fff;font-size:48px;line-height:1;cursor:pointer;padding:12px}
+.lb-close{top:12px;right:18px}.lb-prev{left:12px}.lb-next{right:12px}
+
+/* Follow on Facebook */
+.follow .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.follow .text p:not(.label){color:var(--muted);margin-top:16px;max-width:30em}
+.follow .btn.fb{display:inline-flex;align-items:center;gap:10px;margin-top:28px}
+.fb-embed{justify-self:center;width:100%;max-width:500px;border:1px solid var(--gold);padding:8px;background:var(--white)}
+.fb-embed iframe{display:block;width:100%;max-width:500px}
+.nav-fb{display:inline-flex;align-items:center;color:var(--purple)}
+@media (max-width:860px){.follow .wrap{grid-template-columns:1fr;gap:36px}}
 </style>
 </head>
 <body>
@@ -384,10 +429,12 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
     <nav class="nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#sermons">Sermons</a>
+      <a href="#photos">Photos</a>
       <a href="#calendar">Calendar</a>
       <a href="#prayer">Prayer</a>
       <a href="#community">Community</a>
       <a href="#visit">Visit</a>
+      <a class="nav-fb" href="https://www.facebook.com/savinggcbfellowship" target="_blank" rel="noopener" aria-label="Follow us on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
       <a class="btn btn-solid" href="#give">Give</a>
     </nav>
   </div>
@@ -427,25 +474,34 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
 
 <section class="motto center" id="about">
   <div class="wrap">
-    <p class="label">Our motto</p>
+    <p class="label">About Saving Grace</p>
+    <p class="label for" style="margin-top:22px">Our motto</p>
     <h2>Home for the Lost. Healing for the Wounded. Hope for Everyone.</h2>
     <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-    <div class="pillars">
-      <div class="pillar">
-        <span class="script">Home</span>
-        <p class="label for">For the lost</p>
-        <p>Whoever you are and wherever you have been, there is a seat for you here. We are a small church, so you will be known by name.</p>
-      </div>
-      <div class="pillar">
-        <span class="script">Healing</span>
-        <p class="label for">For the wounded</p>
-        <p>Life wounds people. We pray together, study together and walk with each other through it.</p>
-      </div>
-      <div class="pillar">
-        <span class="script">Hope</span>
-        <p class="label for">For everyone</p>
-        <p>We believe the grace of Jesus changes lives. We have watched it happen here for twenty years.</p>
-      </div>
+    <div class="story">
+      <p class="label">Our story</p>
+      <p>Saving Grace Fellowship was founded by Rev. Leroy Jones and his wife, Rev. Harriett Jones, in 2005. The Joneses had served in the Christian community in Houston and Austin in various capacities for several decades, when they felt called to open a church in Georgetown, Texas. Buying a church building from a congregation that was moving, they began the process of restoring the building while reaching out to their neighbors and establishing their ministry.</p>
+      <p>Saving Grace is a non-denominational church that is founded completely on the Word of God. As you can tell from our motto, Home for the Lost, Healing for the Wounded, Hope for Everyone, we are open to all, in hopes of ministering to the many and reaching the hungry with the Word of God, helping them to find a saving knowledge of, and relationship with, Jesus Christ.</p>
+    </div>
+    <div class="mission">
+      <p class="label">Our mission</p>
+      <ol class="acrostic">
+        <li><span class="ini">S</span><p><b>Share</b> the message of the Gospel of our Lord and Savior, Jesus the risen Christ. <span class="ref">Matthew 28:19</span></p></li>
+        <li><span class="ini">A</span><p><b>Advance</b> the coming of the kingdom of God. <span class="ref">Luke 21:31</span></p></li>
+        <li><span class="ini">V</span><p><b>Validate</b> the promises of God. <span class="ref">Deuteronomy 15:6</span></p></li>
+        <li><span class="ini">I</span><p><b>Inspire</b> unbelievers to accept the truth of God's word through our words and deeds. <span class="ref">Jeremiah 25:14</span></p></li>
+        <li><span class="ini">N</span><p><b>Nurture</b> the understanding of God's word through strict biblically based teaching. <span class="ref">Titus 2:12</span></p></li>
+        <li><span class="ini">G</span><p><b>Glorify</b> the Lord, for He is worthy to be praised. <span class="ref">Psalm 150:6</span></p></li>
+        <li class="gap"><span class="ini">G</span><p><b>Give</b> our time and resources to the betterment of our community and fellow man. <span class="ref">Matthew 25:35</span></p></li>
+        <li><span class="ini">R</span><p><b>Reach</b> out to make a positive contribution in our community. <span class="ref">Romans 15:2</span></p></li>
+        <li><span class="ini">A</span><p><b>Accept</b> the responsibilities of the call to follow Jesus. <span class="ref">Matthew 16:24</span></p></li>
+        <li><span class="ini">C</span><p><b>Create</b> an atmosphere where all Christian believers can worship in truth and spirit. <span class="ref">John 4:23</span></p></li>
+        <li><span class="ini">E</span><p><b>Emphasize</b> that salvation by faith through the atoning death of Jesus is given by the grace of God. <span class="ref">Ephesians 2:8</span></p></li>
+      </ol>
+    </div>
+    <div class="faith">
+      <p class="label">Our statement of faith</p>
+      <p>We believe in God, creator of heaven and earth. We believe in Jesus Christ, God's only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended to the dead. On the third day He rose again; He ascended into heaven, He is seated at the right hand of the Father, and He will come again to judge the living and the dead. We believe in the Holy Spirit, the universal church, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.</p>
     </div>
     <div class="trio">
       <div class="frame arch"><img src="photos/ladies.jpg" alt="Two members smiling in the sanctuary aisle" style="object-position:50% 70%"></div>
@@ -490,14 +546,22 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
       <p class="script">In loving memory</p>
       <p class="label">Our founder</p>
       <h2>Rev. Leroy Jones Jr.</h2>
-      <p class="years">Founder and first Senior Pastor, 2005 to 2015</p>
+      <p class="years">Founder and first Senior Pastor</p>
       <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-      <p>Saving Grace began with Rev. Leroy Jones Jr. He answered the call to ministry in 1996, and in 2005 he and his wife Harriett founded this church in Georgetown. He served as Senior Pastor until he went home to be with the Lord in July 2015.</p>
-      <p>Before the pulpit he was a pioneering engineer. He was one of the original engineers at Compaq, spent eighteen years at Dell, earned ten U.S. patents and was twice named Black Engineer of the Year.</p>
-      <p>The church he planted still carries his heart: a home for the lost, healing for the wounded and hope for everyone.</p>
-      <p class="sample">Draft text for the family to review.</p>
+      <p>The founder of Saving Grace Christian Bible Fellowship, Rev. Leroy Jones was born and raised in Houston, Texas. He was the first born child in a family of five, and the first born grandchild of a Baptist pastor. He met and married the love of his life, Harriett, and they became the proud parents of a son, Scotty, and a daughter, Cecily.</p>
+      <p>Rev. Jones was educated as an Electrical Engineer at Howard University. He was one of the original 30 engineers that founded the Compaq Computer Corporation in 1982, and in 1991 he joined Dell, where he spent the last 18 years of his engineering career. He was awarded Black Engineer of the Year in 1996 and 1998, was named Pioneer of the Year by the National Society of Black Engineers in 2000, and held ten U.S. patents for personal computer technology.</p>
+      <p>While working as an engineer he kept a great zeal for God and His Word. He answered God's call and entered the ministry in 1996, received a degree with honors in Pastoral Ministries from the Austin Baptist Academy in May 2005, and that same year God led him and his wife to open Saving Grace Christian Bible Fellowship in Georgetown, Texas.</p>
+      <p>Pastor Jones preached and taught a strong message of redemption: that salvation through Jesus Christ offers the only real solution to the problems of today. He continued serving at his church until his passing in July 2015. His legacy and vision continue on through his wife, Pastor Harriett Jones.</p>
+      <details class="testimony">
+        <summary>Read his testimony</summary>
+        <p>I spent nearly 30 years designing personal computers and I always made my annual visits to the doctor on time. Because I opened Saving Grace before I retired, I felt compelled to meet with a financial adviser to make sure my wife would be taken care of if anything happened to me. Taking out more life insurance required more extensive medical examinations, and those examinations revealed that I had cancer of the liver and was in stage 4 liver failure.</p>
+        <p>I took my circumstances to the Lord in prayer, and He led me to Psalm 118:17: "I shall not die, but live, and declare the works of the Lord." From that point on I received peace from God through this scripture.</p>
+        <p>By December 2012 I was so sick I was ready to die. On Sunday, December 23, 2012, Reverend Cyril Semple visited Saving Grace for the very first time and was led to pray and lay hands on me at the altar. Five days later, Baylor Transplant Hospital in Dallas called to say they had found a compatible liver. That transplant undoubtedly saved my life. I give God all of the glory!</p>
+        <p>Had I not listened to God when He led me to 411 S. College Street to plant this church in a very distressed building, I would never have found out about my liver until it was too late. I stand as the first formal miracle that God performed at Saving Grace, and prayerfully I will not be the last. God is faithful, and He is who He says He is.</p>
+        <p class="ref">Rev. Leroy Jones Jr., 2014</p>
+      </details>
     </div>
-    <div class="frame arch"><div class="ph">Portrait of Rev. Leroy Jones Jr. goes here</div></div>
+    <div class="frame arch"><img src="894803986_2955285708161188_7291518667362620912_n.avif" alt="Rev. Leroy Jones Jr., founder of Saving Grace" style="object-position:50% 30%"></div>
   </div>
 </section>
 
@@ -508,19 +572,22 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
         <p class="label">Sermons</p>
         <h2 class="section-title">Watch the message</h2>
       </div>
-      <a class="btn btn-line" href="https://www.facebook.com/savinggcbfellowship/">All videos</a>
+      <a class="btn btn-line" href="https://vimeo.com/savinggracegeorgetown/videos" target="_blank" rel="noopener">All sermons</a>
     </div>
     <div class="videos">
-      <a class="video" href="https://www.facebook.com/savinggcbfellowship/">
-        <div class="shot"><img src="photos/preacher.jpg" alt="A message being preached from the pulpit at Saving Grace"><span class="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span></div>
-        <h3>Latest Sunday message</h3>
-        <p class="meta">Sample tile. The newest sermon video plays here.</p>
-      </a>
+      <div class="video">
+        <div class="shot embed"><iframe src="https://player.vimeo.com/video/219675140?title=0&amp;byline=0&amp;portrait=0" title="Come Out As Pure Gold, Rev. Harriett Jones" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <h3>Come Out As Pure Gold</h3>
+        <p class="meta">Rev. Harriett Jones, March 19, 2017</p>
+        <p class="meta">Join us live on <a href="https://www.facebook.com/savinggcbfellowship" target="_blank" rel="noopener">Facebook</a> Sundays at 11:00 AM.</p>
+      </div>
       <div class="video-list">
-        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
-        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
-        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
-        <a class="video-row" href="https://www.facebook.com/savinggcbfellowship/"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Sermon title</h3><span class="meta">Speaker and date</span></span></a>
+        <a class="video-row" href="https://vimeo.com/181348428" target="_blank" rel="noopener"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>We Can Have It If We Believe</h3><span class="meta">Rev. Harriett Jones, May 1, 2016</span></span></a>
+        <a class="video-row" href="https://vimeo.com/181326830" target="_blank" rel="noopener"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>From Victim to Victor</h3><span class="meta">Min. Cedric Randolph, July 10, 2016</span></span></a>
+        <a class="video-row" href="https://vimeo.com/172283871" target="_blank" rel="noopener"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>When Love Shows Up</h3><span class="meta">Rev. James Bradley, June 19, 2016</span></span></a>
+        <a class="video-row" href="https://vimeo.com/168818834" target="_blank" rel="noopener"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Those Who Are In Pursuit of Another Victory</h3><span class="meta">Rev. Harriett Jones, February 2016</span></span></a>
+        <a class="video-row" href="https://vimeo.com/168719020" target="_blank" rel="noopener"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Our Manner Of Living</h3><span class="meta">Rev. James Bradley, January 24, 2016</span></span></a>
+        <a class="video-row" href="https://vimeo.com/168706867" target="_blank" rel="noopener"><span class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" fill-opacity=".92"/><path d="M26 20l20 12-20 12z" fill="#4b2485"/></svg></span><span><h3>Now Unto Him That Is Able</h3><span class="meta">Rev. Harriett Jones, January 3, 2016</span></span></a>
       </div>
     </div>
   </div>
@@ -687,6 +754,135 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
   </div>
 </section>
 
+<section class="gallery" id="photos">
+  <div class="wrap">
+    <p class="label">Photos</p>
+    <h2 class="section-title">Life at Saving Grace</h2>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-album="womens-day">Women's Day 2011</button>
+        <button type="button" class="tab" data-album="family-fun-day">Family Fun Day 2011</button>
+        <button type="button" class="tab" data-album="college-bound">College Bound Students Celebration</button>
+        <button type="button" class="tab" data-album="baptisms">Baptisms, October 30, 2011</button>
+    </div>
+      <div class="grid on" data-album="womens-day" aria-label="Women's Day 2011">
+        <a href="gallery/womens-day/01.jpg"><img src="gallery/womens-day/01.jpg" alt="Women's Day 2011, photo 1" loading="lazy"></a>
+        <a href="gallery/womens-day/02.jpg"><img src="gallery/womens-day/02.jpg" alt="Women's Day 2011, photo 2" loading="lazy"></a>
+        <a href="gallery/womens-day/03.jpg"><img src="gallery/womens-day/03.jpg" alt="Women's Day 2011, photo 3" loading="lazy"></a>
+        <a href="gallery/womens-day/04.jpg"><img src="gallery/womens-day/04.jpg" alt="Women's Day 2011, photo 4" loading="lazy"></a>
+        <a href="gallery/womens-day/05.jpg"><img src="gallery/womens-day/05.jpg" alt="Women's Day 2011, photo 5" loading="lazy"></a>
+        <a href="gallery/womens-day/06.jpg"><img src="gallery/womens-day/06.jpg" alt="Women's Day 2011, photo 6" loading="lazy"></a>
+        <a href="gallery/womens-day/07.jpg"><img src="gallery/womens-day/07.jpg" alt="Women's Day 2011, photo 7" loading="lazy"></a>
+        <a href="gallery/womens-day/08.jpg"><img src="gallery/womens-day/08.jpg" alt="Women's Day 2011, photo 8" loading="lazy"></a>
+        <a href="gallery/womens-day/09.jpg"><img src="gallery/womens-day/09.jpg" alt="Women's Day 2011, photo 9" loading="lazy"></a>
+        <a href="gallery/womens-day/10.jpg"><img src="gallery/womens-day/10.jpg" alt="Women's Day 2011, photo 10" loading="lazy"></a>
+        <a href="gallery/womens-day/11.jpg"><img src="gallery/womens-day/11.jpg" alt="Women's Day 2011, photo 11" loading="lazy"></a>
+        <a href="gallery/womens-day/12.jpg"><img src="gallery/womens-day/12.jpg" alt="Women's Day 2011, photo 12" loading="lazy"></a>
+        <a href="gallery/womens-day/13.jpg"><img src="gallery/womens-day/13.jpg" alt="Women's Day 2011, photo 13" loading="lazy"></a>
+        <a href="gallery/womens-day/14.jpg"><img src="gallery/womens-day/14.jpg" alt="Women's Day 2011, photo 14" loading="lazy"></a>
+        <a href="gallery/womens-day/15.jpg"><img src="gallery/womens-day/15.jpg" alt="Women's Day 2011, photo 15" loading="lazy"></a>
+        <a href="gallery/womens-day/16.jpg"><img src="gallery/womens-day/16.jpg" alt="Women's Day 2011, photo 16" loading="lazy"></a>
+        <a href="gallery/womens-day/17.jpg"><img src="gallery/womens-day/17.jpg" alt="Women's Day 2011, photo 17" loading="lazy"></a>
+        <a href="gallery/womens-day/18.jpg"><img src="gallery/womens-day/18.jpg" alt="Women's Day 2011, photo 18" loading="lazy"></a>
+        <a href="gallery/womens-day/19.jpg"><img src="gallery/womens-day/19.jpg" alt="Women's Day 2011, photo 19" loading="lazy"></a>
+        <a href="gallery/womens-day/20.jpg"><img src="gallery/womens-day/20.jpg" alt="Women's Day 2011, photo 20" loading="lazy"></a>
+        <a href="gallery/womens-day/21.jpg"><img src="gallery/womens-day/21.jpg" alt="Women's Day 2011, photo 21" loading="lazy"></a>
+        <a href="gallery/womens-day/22.jpg"><img src="gallery/womens-day/22.jpg" alt="Women's Day 2011, photo 22" loading="lazy"></a>
+        <a href="gallery/womens-day/23.jpg"><img src="gallery/womens-day/23.jpg" alt="Women's Day 2011, photo 23" loading="lazy"></a>
+        <a href="gallery/womens-day/24.jpg"><img src="gallery/womens-day/24.jpg" alt="Women's Day 2011, photo 24" loading="lazy"></a>
+        <a href="gallery/womens-day/25.jpg"><img src="gallery/womens-day/25.jpg" alt="Women's Day 2011, photo 25" loading="lazy"></a>
+        <a href="gallery/womens-day/26.jpg"><img src="gallery/womens-day/26.jpg" alt="Women's Day 2011, photo 26" loading="lazy"></a>
+        <a href="gallery/womens-day/27.jpg"><img src="gallery/womens-day/27.jpg" alt="Women's Day 2011, photo 27" loading="lazy"></a>
+        <a href="gallery/womens-day/28.jpg"><img src="gallery/womens-day/28.jpg" alt="Women's Day 2011, photo 28" loading="lazy"></a>
+        <a href="gallery/womens-day/29.jpg"><img src="gallery/womens-day/29.jpg" alt="Women's Day 2011, photo 29" loading="lazy"></a>
+        <a href="gallery/womens-day/30.jpg"><img src="gallery/womens-day/30.jpg" alt="Women's Day 2011, photo 30" loading="lazy"></a>
+        <a href="gallery/womens-day/31.jpg"><img src="gallery/womens-day/31.jpg" alt="Women's Day 2011, photo 31" loading="lazy"></a>
+        <a href="gallery/womens-day/32.jpg"><img src="gallery/womens-day/32.jpg" alt="Women's Day 2011, photo 32" loading="lazy"></a>
+        <a href="gallery/womens-day/33.jpg"><img src="gallery/womens-day/33.jpg" alt="Women's Day 2011, photo 33" loading="lazy"></a>
+        <a href="gallery/womens-day/34.jpg"><img src="gallery/womens-day/34.jpg" alt="Women's Day 2011, photo 34" loading="lazy"></a>
+        <a href="gallery/womens-day/35.jpg"><img src="gallery/womens-day/35.jpg" alt="Women's Day 2011, photo 35" loading="lazy"></a>
+        <a href="gallery/womens-day/36.jpg"><img src="gallery/womens-day/36.jpg" alt="Women's Day 2011, photo 36" loading="lazy"></a>
+      </div>
+      <div class="grid" data-album="family-fun-day" aria-label="Family Fun Day 2011">
+        <a href="gallery/family-fun-day/01.jpg"><img src="gallery/family-fun-day/01.jpg" alt="Family Fun Day 2011, photo 1" loading="lazy"></a>
+        <a href="gallery/family-fun-day/02.jpg"><img src="gallery/family-fun-day/02.jpg" alt="Family Fun Day 2011, photo 2" loading="lazy"></a>
+        <a href="gallery/family-fun-day/03.jpg"><img src="gallery/family-fun-day/03.jpg" alt="Family Fun Day 2011, photo 3" loading="lazy"></a>
+        <a href="gallery/family-fun-day/04.jpg"><img src="gallery/family-fun-day/04.jpg" alt="Family Fun Day 2011, photo 4" loading="lazy"></a>
+        <a href="gallery/family-fun-day/05.jpg"><img src="gallery/family-fun-day/05.jpg" alt="Family Fun Day 2011, photo 5" loading="lazy"></a>
+        <a href="gallery/family-fun-day/06.jpg"><img src="gallery/family-fun-day/06.jpg" alt="Family Fun Day 2011, photo 6" loading="lazy"></a>
+        <a href="gallery/family-fun-day/07.jpg"><img src="gallery/family-fun-day/07.jpg" alt="Family Fun Day 2011, photo 7" loading="lazy"></a>
+        <a href="gallery/family-fun-day/08.jpg"><img src="gallery/family-fun-day/08.jpg" alt="Family Fun Day 2011, photo 8" loading="lazy"></a>
+        <a href="gallery/family-fun-day/09.jpg"><img src="gallery/family-fun-day/09.jpg" alt="Family Fun Day 2011, photo 9" loading="lazy"></a>
+        <a href="gallery/family-fun-day/10.jpg"><img src="gallery/family-fun-day/10.jpg" alt="Family Fun Day 2011, photo 10" loading="lazy"></a>
+        <a href="gallery/family-fun-day/11.jpg"><img src="gallery/family-fun-day/11.jpg" alt="Family Fun Day 2011, photo 11" loading="lazy"></a>
+        <a href="gallery/family-fun-day/12.jpg"><img src="gallery/family-fun-day/12.jpg" alt="Family Fun Day 2011, photo 12" loading="lazy"></a>
+        <a href="gallery/family-fun-day/13.jpg"><img src="gallery/family-fun-day/13.jpg" alt="Family Fun Day 2011, photo 13" loading="lazy"></a>
+        <a href="gallery/family-fun-day/14.jpg"><img src="gallery/family-fun-day/14.jpg" alt="Family Fun Day 2011, photo 14" loading="lazy"></a>
+        <a href="gallery/family-fun-day/15.jpg"><img src="gallery/family-fun-day/15.jpg" alt="Family Fun Day 2011, photo 15" loading="lazy"></a>
+        <a href="gallery/family-fun-day/16.jpg"><img src="gallery/family-fun-day/16.jpg" alt="Family Fun Day 2011, photo 16" loading="lazy"></a>
+        <a href="gallery/family-fun-day/17.jpg"><img src="gallery/family-fun-day/17.jpg" alt="Family Fun Day 2011, photo 17" loading="lazy"></a>
+        <a href="gallery/family-fun-day/18.jpg"><img src="gallery/family-fun-day/18.jpg" alt="Family Fun Day 2011, photo 18" loading="lazy"></a>
+        <a href="gallery/family-fun-day/19.jpg"><img src="gallery/family-fun-day/19.jpg" alt="Family Fun Day 2011, photo 19" loading="lazy"></a>
+        <a href="gallery/family-fun-day/20.jpg"><img src="gallery/family-fun-day/20.jpg" alt="Family Fun Day 2011, photo 20" loading="lazy"></a>
+        <a href="gallery/family-fun-day/21.jpg"><img src="gallery/family-fun-day/21.jpg" alt="Family Fun Day 2011, photo 21" loading="lazy"></a>
+        <a href="gallery/family-fun-day/22.jpg"><img src="gallery/family-fun-day/22.jpg" alt="Family Fun Day 2011, photo 22" loading="lazy"></a>
+        <a href="gallery/family-fun-day/23.jpg"><img src="gallery/family-fun-day/23.jpg" alt="Family Fun Day 2011, photo 23" loading="lazy"></a>
+        <a href="gallery/family-fun-day/24.jpg"><img src="gallery/family-fun-day/24.jpg" alt="Family Fun Day 2011, photo 24" loading="lazy"></a>
+        <a href="gallery/family-fun-day/25.jpg"><img src="gallery/family-fun-day/25.jpg" alt="Family Fun Day 2011, photo 25" loading="lazy"></a>
+        <a href="gallery/family-fun-day/26.jpg"><img src="gallery/family-fun-day/26.jpg" alt="Family Fun Day 2011, photo 26" loading="lazy"></a>
+        <a href="gallery/family-fun-day/27.jpg"><img src="gallery/family-fun-day/27.jpg" alt="Family Fun Day 2011, photo 27" loading="lazy"></a>
+        <a href="gallery/family-fun-day/28.jpg"><img src="gallery/family-fun-day/28.jpg" alt="Family Fun Day 2011, photo 28" loading="lazy"></a>
+        <a href="gallery/family-fun-day/29.jpg"><img src="gallery/family-fun-day/29.jpg" alt="Family Fun Day 2011, photo 29" loading="lazy"></a>
+        <a href="gallery/family-fun-day/30.jpg"><img src="gallery/family-fun-day/30.jpg" alt="Family Fun Day 2011, photo 30" loading="lazy"></a>
+        <a href="gallery/family-fun-day/31.jpg"><img src="gallery/family-fun-day/31.jpg" alt="Family Fun Day 2011, photo 31" loading="lazy"></a>
+      </div>
+      <div class="grid" data-album="college-bound" aria-label="College Bound Students Celebration">
+        <a href="gallery/college-bound/01.jpg"><img src="gallery/college-bound/01.jpg" alt="College Bound Students Celebration, photo 1" loading="lazy"></a>
+        <a href="gallery/college-bound/02.jpg"><img src="gallery/college-bound/02.jpg" alt="College Bound Students Celebration, photo 2" loading="lazy"></a>
+        <a href="gallery/college-bound/03.jpg"><img src="gallery/college-bound/03.jpg" alt="College Bound Students Celebration, photo 3" loading="lazy"></a>
+        <a href="gallery/college-bound/04.jpg"><img src="gallery/college-bound/04.jpg" alt="College Bound Students Celebration, photo 4" loading="lazy"></a>
+        <a href="gallery/college-bound/05.jpg"><img src="gallery/college-bound/05.jpg" alt="College Bound Students Celebration, photo 5" loading="lazy"></a>
+        <a href="gallery/college-bound/06.jpg"><img src="gallery/college-bound/06.jpg" alt="College Bound Students Celebration, photo 6" loading="lazy"></a>
+        <a href="gallery/college-bound/07.jpg"><img src="gallery/college-bound/07.jpg" alt="College Bound Students Celebration, photo 7" loading="lazy"></a>
+        <a href="gallery/college-bound/08.jpg"><img src="gallery/college-bound/08.jpg" alt="College Bound Students Celebration, photo 8" loading="lazy"></a>
+        <a href="gallery/college-bound/09.jpg"><img src="gallery/college-bound/09.jpg" alt="College Bound Students Celebration, photo 9" loading="lazy"></a>
+        <a href="gallery/college-bound/10.jpg"><img src="gallery/college-bound/10.jpg" alt="College Bound Students Celebration, photo 10" loading="lazy"></a>
+        <a href="gallery/college-bound/11.jpg"><img src="gallery/college-bound/11.jpg" alt="College Bound Students Celebration, photo 11" loading="lazy"></a>
+        <a href="gallery/college-bound/12.jpg"><img src="gallery/college-bound/12.jpg" alt="College Bound Students Celebration, photo 12" loading="lazy"></a>
+        <a href="gallery/college-bound/13.jpg"><img src="gallery/college-bound/13.jpg" alt="College Bound Students Celebration, photo 13" loading="lazy"></a>
+        <a href="gallery/college-bound/14.jpg"><img src="gallery/college-bound/14.jpg" alt="College Bound Students Celebration, photo 14" loading="lazy"></a>
+      </div>
+      <div class="grid" data-album="baptisms" aria-label="Baptisms, October 30, 2011">
+        <a href="gallery/baptisms/01.jpg"><img src="gallery/baptisms/01.jpg" alt="Baptisms, October 30, 2011, photo 1" loading="lazy"></a>
+        <a href="gallery/baptisms/02.jpg"><img src="gallery/baptisms/02.jpg" alt="Baptisms, October 30, 2011, photo 2" loading="lazy"></a>
+        <a href="gallery/baptisms/03.jpg"><img src="gallery/baptisms/03.jpg" alt="Baptisms, October 30, 2011, photo 3" loading="lazy"></a>
+        <a href="gallery/baptisms/04.jpg"><img src="gallery/baptisms/04.jpg" alt="Baptisms, October 30, 2011, photo 4" loading="lazy"></a>
+        <a href="gallery/baptisms/05.jpg"><img src="gallery/baptisms/05.jpg" alt="Baptisms, October 30, 2011, photo 5" loading="lazy"></a>
+        <a href="gallery/baptisms/06.jpg"><img src="gallery/baptisms/06.jpg" alt="Baptisms, October 30, 2011, photo 6" loading="lazy"></a>
+        <a href="gallery/baptisms/07.jpg"><img src="gallery/baptisms/07.jpg" alt="Baptisms, October 30, 2011, photo 7" loading="lazy"></a>
+        <a href="gallery/baptisms/08.jpg"><img src="gallery/baptisms/08.jpg" alt="Baptisms, October 30, 2011, photo 8" loading="lazy"></a>
+        <a href="gallery/baptisms/09.jpg"><img src="gallery/baptisms/09.jpg" alt="Baptisms, October 30, 2011, photo 9" loading="lazy"></a>
+        <a href="gallery/baptisms/10.jpg"><img src="gallery/baptisms/10.jpg" alt="Baptisms, October 30, 2011, photo 10" loading="lazy"></a>
+        <a href="gallery/baptisms/11.jpg"><img src="gallery/baptisms/11.jpg" alt="Baptisms, October 30, 2011, photo 11" loading="lazy"></a>
+        <a href="gallery/baptisms/12.jpg"><img src="gallery/baptisms/12.jpg" alt="Baptisms, October 30, 2011, photo 12" loading="lazy"></a>
+        <a href="gallery/baptisms/13.jpg"><img src="gallery/baptisms/13.jpg" alt="Baptisms, October 30, 2011, photo 13" loading="lazy"></a>
+      </div>
+  </div>
+  <div class="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">&times;</button><button type="button" class="lb-prev" aria-label="Previous">&#8249;</button><img alt=""><button type="button" class="lb-next" aria-label="Next">&#8250;</button></div>
+</section>
+
+<section class="follow quiet" id="follow">
+  <div class="wrap">
+    <div class="text">
+      <p class="label">Stay connected</p>
+      <h2 class="section-title">Follow us on Facebook</h2>
+      <p>Worship with us live every Sunday at 11:00 AM, catch the replay, and keep up with church news, events and photos on our Facebook page.</p>
+      <a class="btn btn-solid fb" href="https://www.facebook.com/savinggcbfellowship" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Follow Saving Grace</span></a>
+    </div>
+    <div class="fb-embed"><iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsavinggcbfellowship&amp;tabs=timeline&amp;width=500&amp;height=560&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=true" width="500" height="560" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="encrypted-media; picture-in-picture; web-share" loading="lazy" title="Saving Grace Christian Bible Fellowship on Facebook"></iframe></div>
+  </div>
+</section>
+
 <section class="visit" id="visit">
   <div class="wrap">
     <div>
@@ -705,7 +901,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
       <a class="phone" href="tel:+15128694111">(512) 869-4111</a>
       <div class="actions">
         <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=411+S+College+St+Georgetown+TX+78626">Get directions</a>
-        <a class="btn btn-line" href="https://www.facebook.com/savinggcbfellowship/">Facebook</a>
+        <a class="btn btn-line" href="https://www.facebook.com/savinggcbfellowship" target="_blank" rel="noopener">Follow on Facebook</a>
       </div>
     </div>
   </div>
@@ -959,5 +1155,22 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
 })();
 </script>
 
+
+<script>
+(function(){
+  var g=document.getElementById('photos'); if(!g) return;
+  g.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    g.querySelectorAll('.tab,.grid').forEach(function(e){e.classList.toggle('on',e.dataset.album===t.dataset.album)});});});
+  var lb=g.querySelector('.lightbox'), im=lb.querySelector('img'), list=[], idx=0;
+  function show(i){idx=(i+list.length)%list.length; im.src=list[idx].href; im.alt=list[idx].querySelector('img').alt;}
+  g.querySelectorAll('.grid a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+    list=[].slice.call(a.parentNode.querySelectorAll('a')); show(list.indexOf(a)); lb.hidden=false;});});
+  lb.querySelector('.lb-close').onclick=function(){lb.hidden=true};
+  lb.querySelector('.lb-prev').onclick=function(){show(idx-1)};
+  lb.querySelector('.lb-next').onclick=function(){show(idx+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.hidden=true});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return; if(e.key==='Escape')lb.hidden=true; if(e.key==='ArrowLeft')show(idx-1); if(e.key==='ArrowRight')show(idx+1);});
+})();
+</script>
 </body>
 </html>
