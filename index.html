@@ -415,6 +415,12 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
 .fb-embed iframe{display:block;width:100%;max-width:500px}
 .nav-fb{display:inline-flex;align-items:center;color:var(--purple)}
 @media (max-width:860px){.follow .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* Zoom links */
+a.zoom{color:var(--purple);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+a.cal-ev{text-decoration:none;color:inherit;display:block}
+a.cal-ev:hover{text-decoration:underline}
+.up-item a.zoom{display:inline-block;margin-top:4px;font-size:14px}
 </style>
 </head>
 <body>
@@ -466,7 +472,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
   <div class="wrap">
     <div class="times-grid">
       <div class="time"><p class="when">Sunday 11:00 AM</p><h3>Worship Service</h3><small>Children's Church at the same time</small></div>
-      <div class="time"><p class="when">Wednesday 7:00 PM</p><h3>Bible Study</h3><small>Open to all</small></div>
+      <div class="time"><p class="when">Wednesday 7:00 PM</p><h3>Bible Study</h3><small>Open to all. <a class="zoom" href="https://us06web.zoom.us/j/86260749403?pwd=7Yjl9aKcjTDphFI6qyY42qyA7enDAC.1" target="_blank" rel="noopener">Join on Zoom</a></small></div>
       <div class="time"><p class="when">Thursday 7:00 PM</p><h3>F.A.R.M.</h3><small>Freedom Addiction Recovery Ministry</small></div>
     </div>
   </div>
@@ -620,7 +626,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
     <div class="ministries">
       <div class="ministry"><h3>Worship and Praise Team</h3><span class="when">Sunday 11:00 AM</span><p>Sunday worship led by the Saving Grace Praise Team.</p></div>
       <div class="ministry"><h3>Children's Church</h3><span class="when">Sunday 11:00 AM</span><p>Kids have their own service during Sunday worship.</p></div>
-      <div class="ministry"><h3>Bible Studies</h3><span class="when">Wednesday 7:00 PM</span><p>Midweek study of Scripture, open to all.</p></div>
+      <div class="ministry"><h3>Bible Studies</h3><span class="when">Wednesday 7:00 PM</span><p>Midweek study of Scripture, open to all. <a class="zoom" href="https://us06web.zoom.us/j/86260749403?pwd=7Yjl9aKcjTDphFI6qyY42qyA7enDAC.1" target="_blank" rel="noopener">Join on Zoom</a></p></div>
       <div class="ministry"><h3>Community Outreach</h3><span class="when">Through the year</span><p>We show up for our neighbors, from Community Day with local police to hosting events for men.</p></div>
     </div>
     <div class="wide-photo"><div class="frame"><img src="photos/choir.jpg" alt="The Saving Grace choir singing on stage in purple shirts"></div></div>
@@ -916,7 +922,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
     <p class="motto-line">Home for the Lost. Healing for the Wounded. Hope for Everyone.</p>
     <div class="facts" style="margin-top:28px">
       <span>Sunday Worship 11:00 AM</span>
-      <span>Wednesday Bible Study 7:00 PM</span>
+      <span><a href="https://us06web.zoom.us/j/86260749403?pwd=7Yjl9aKcjTDphFI6qyY42qyA7enDAC.1" target="_blank" rel="noopener">Wednesday Bible Study 7:00 PM (Zoom)</a></span>
       <span>Thursday F.A.R.M. 7:00 PM</span>
     </div>
     <div class="facts">
@@ -1045,7 +1051,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
       {id:17,cat:'Service',title:'Sample post waiting for review',body:'This one has not been approved yet, so the public does not see it.',by:'Sample member',status:'pending'}
     ],
     events:[{id:21,date:'2026-12-13',time:'3:00 PM',title:'20th Anniversary Service',special:true}],
-    weekly:[{dow:0,time:'11:00 AM',title:'Worship Service'},{dow:3,time:'7:00 PM',title:'Bible Study'},{dow:4,time:'7:00 PM',title:'F.A.R.M.'}],
+    weekly:[{dow:0,time:'11:00 AM',title:'Worship Service'},{dow:3,time:'7:00 PM',title:'Bible Study',link:'https://us06web.zoom.us/j/86260749403?pwd=7Yjl9aKcjTDphFI6qyY42qyA7enDAC.1',linkText:'Join on Zoom'},{dow:4,time:'7:00 PM',title:'F.A.R.M.'}],
     filter:'All'
   };
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1064,7 +1070,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
       var d=new Date(start);d.setDate(start.getDate()+i);
       if(i>=35&&d.getMonth()!==view.getMonth())break;
       var cell=h('div',{class:'cal-day'+(d.getMonth()!==view.getMonth()?' out':'')+(d.getTime()===today.getTime()?' today':'')},[h('span',{class:'d',text:String(d.getDate())})]);
-      if(d.getMonth()===view.getMonth())eventsOn(d).forEach(function(e){cell.appendChild(h('span',{class:'cal-ev'+(e.date?' special':''),text:e.time.replace(':00','')+' '+e.title}))});
+      if(d.getMonth()===view.getMonth())eventsOn(d).forEach(function(e){cell.appendChild(e.link?h('a',{class:'cal-ev',href:e.link,target:'_blank',rel:'noopener',title:e.linkText,text:e.time.replace(':00','')+' '+e.title}):h('span',{class:'cal-ev'+(e.date?' special':''),text:e.time.replace(':00','')+' '+e.title}))});
       g.appendChild(cell);
     }
     var up=$('cal-upcoming');up.textContent='';var n=0;
@@ -1073,7 +1079,7 @@ footer .fine{margin-top:36px;font-size:13px;color:var(--muted)}
       eventsOn(dd).forEach(function(e){if(n>=6)return;n++;
         up.appendChild(h('div',{class:'up-item'},[
           h('div',{class:'up-date'},[h('span',{text:MONTHS[dd.getMonth()].slice(0,3)}),h('b',{text:String(dd.getDate())})]),
-          h('div',null,[h('h4',{text:e.title}),h('p',{text:DOW[dd.getDay()]+' at '+e.time})])]));
+          h('div',null,[h('h4',{text:e.title}),h('p',{text:DOW[dd.getDay()]+' at '+e.time}),e.link?h('a',{class:'zoom',href:e.link,target:'_blank',rel:'noopener',text:e.linkText}):null])]));
       });
     }
   }
