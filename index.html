@@ -693,9 +693,11 @@ a.cal-ev:hover{text-decoration:underline}
       <p class="note" style="font-size:17px;margin-top:10px">Share a request and our prayer team will lift it up this week. You choose whether it appears on the prayer wall or stays with the pastors.</p>
       <form id="prayer-form">
         <div class="field"><label for="pr-name">Your name (optional)</label><input id="pr-name" type="text" autocomplete="off" maxlength="60"></div>
+        <div class="field"><label for="pr-contact">Email or phone (optional, if you would like the pastor to follow up)</label><input id="pr-contact" type="text" autocomplete="email" maxlength="100"></div>
         <div class="field"><label for="pr-text">Your request</label><textarea id="pr-text" required maxlength="400"></textarea></div>
         <label class="check"><input id="pr-private" type="checkbox"><span>Keep this private. Only the pastors and prayer team will see it.</span></label>
-        <div><button class="btn btn-solid" type="submit">Send request</button></div>
+        <input type="text" id="pr-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div><button class="btn btn-solid" type="submit" id="pr-send">Send request</button></div>
         <p class="ok" id="pr-ok" role="status"></p>
       </form>
     </div>
@@ -1133,13 +1135,23 @@ a.cal-ev:hover{text-decoration:underline}
 
   $('cal-prev').addEventListener('click',function(){view.setMonth(view.getMonth()-1);renderCal()});
   $('cal-next').addEventListener('click',function(){view.setMonth(view.getMonth()+1);renderCal()});
+  var PRAYER_EMAIL='https://formsubmit.co/ajax/HarriettJones1953@att.net';
   $('prayer-form').addEventListener('submit',function(ev){ev.preventDefault();
-    var t=$('pr-text').value.trim();if(!t)return;
-    var priv=$('pr-private').checked;
-    state.prayers.push({id:++uid,name:$('pr-name').value.trim()||'Anonymous',text:t,status:priv?'private':'new',prayed:0,when:'Just now'});
-    ev.target.reset();
-    $('pr-ok').textContent=priv?'Received. Only the pastors and prayer team will see it. (Demo: it is now in the staff area.)':'Received. It will appear on the wall once staff approve it. (Demo: approve it in the staff area.)';
-    all()});
+    var form=ev.target,t=$('pr-text').value.trim();if(!t)return;
+    if($('pr-honey').value)return;
+    var priv=$('pr-private').checked,name=$('pr-name').value.trim()||'Anonymous',contact=$('pr-contact').value.trim();
+    var btn=$('pr-send'),ok=$('pr-ok');btn.disabled=true;ok.textContent='Sending...';
+    var data={_subject:'New prayer request'+(priv?' (private)':'')+' from the Saving Grace website',_template:'table',_captcha:'false',
+      Name:name,'Email or phone':contact||'Not given',Request:t,Privacy:priv?'Private: pastors and prayer team only':'OK to share on the prayer wall'};
+    if(/@/.test(contact))data._replyto=contact;
+    fetch(PRAYER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'send failed')})})
+      .then(function(){
+        state.prayers.push({id:++uid,name:name,text:t,status:priv?'private':'new',prayed:0,when:'Just now'});
+        form.reset();ok.textContent='Thank you. Your request has been sent to Pastor Jones, and our prayer team will lift it up this week.';all();})
+      .catch(function(){ok.textContent='Sorry, your request did not send. Please try again, or call the church at (512) 869-4111.';})
+      .then(function(){btn.disabled=false});
+  });
   $('post-form').addEventListener('submit',function(ev){ev.preventDefault();
     state.posts.push({id:++uid,cat:$('po-cat').value,title:$('po-title').value.trim(),body:$('po-body').value.trim(),by:$('po-name').value.trim(),status:'pending'});
     ev.target.reset();$('po-ok').textContent='Sent for review. (Demo: approve it in the staff area.)';all()});
