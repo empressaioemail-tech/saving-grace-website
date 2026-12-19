@@ -109,6 +109,21 @@ section{padding:112px 0}
 .trio .frame{aspect-ratio:3/4}
 .trio .frame.mid{aspect-ratio:4/3.6}
 
+/* Featured events */
+.feat{padding:96px 0 104px;background:var(--paper)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;max-width:920px;margin:52px auto 0;text-align:left}
+.feat-grid.one{max-width:440px}
+.feat-card{display:flex;flex-direction:column}
+.feat-flyer{display:block;border:1px solid var(--gold);padding:8px;background:var(--white)}
+.feat-flyer img{width:100%;height:auto;border:1px solid var(--gold)}
+.feat-card .label{margin-top:26px;color:var(--gold-deep)}
+.feat-card h3{font-size:34px;line-height:1.12;margin-top:8px}
+.feat-card .what{color:var(--muted);margin-top:12px}
+.feat-card .where{font:700 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-top:16px}
+.feat-card .acts{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.feat-card .acts a:not(.btn){font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+@media (max-width:480px){.feat{padding:72px 0}.feat-grid{gap:44px}.feat-card h3{font-size:30px}}
+
 /* Anniversary */
 .anniv{padding:0}
 .anniv-frame{border:1px solid var(--gold);padding:8px;background:var(--white)}
@@ -513,6 +528,32 @@ a.cal-ev:hover{text-decoration:underline}
       <div class="frame arch"><img src="photos/ladies.jpg" alt="Two members smiling in the sanctuary aisle" style="object-position:50% 70%"></div>
       <div class="frame mid"><img src="photos/pews.jpg" alt="Families seated in the pews during service" style="object-position:50% 45%"></div>
       <div class="frame arch"><img src="photos/meal.jpg" alt="Members sharing a meal in the fellowship hall" style="object-position:50% 62%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat center" id="events">
+  <div class="wrap">
+    <p class="label">Coming up</p>
+    <h2 class="section-title">Join us this season</h2>
+    <svg class="orn" viewBox="0 0 220 16" aria-hidden="true"><path d="M0 8H84M136 8H220" stroke="currentColor" stroke-width="1"/><path d="M110 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M92 4l4 4-4 4-4-4zM128 4l4 4-4 4-4-4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <div class="feat-grid" id="feat-grid">
+      <article class="feat-card" data-until="2026-12-20">
+        <a class="feat-flyer" href="events/coco-wonderland.jpg" target="_blank" rel="noopener"><img src="events/coco-wonderland.jpg" width="900" height="1200" loading="lazy" alt="Flyer for Christmas Coco Wonderland, a special kids' event, Sunday, December 20th at 11 AM at Saving Grace"></a>
+        <p class="label">Sunday, December 20 &middot; 11:00 AM</p>
+        <h3>Christmas Coco Wonderland</h3>
+        <p class="what">A special kids' event. Bring your children for a cozy, Christ centered Christmas with a hot chocolate bar, snacks, a Christmas movie and storytelling about Jesus.</p>
+        <p class="where">Saving Grace &middot; 411 S. College St.</p>
+        <div class="acts"><a class="btn btn-solid" href="#visit">Get directions</a><a href="events/coco-wonderland.jpg" target="_blank" rel="noopener">View the flyer</a></div>
+      </article>
+      <article class="feat-card" data-until="2026-12-31">
+        <a class="feat-flyer" href="events/watch-night.jpg" target="_blank" rel="noopener"><img src="events/watch-night.jpg" width="900" height="1181" loading="lazy" alt="Flyer for Watch Night Service, Thursday, December 31, 2026, 6:00 PM to 8:00 PM at Saving Grace Christian Bible Fellowship"></a>
+        <p class="label">Thursday, December 31 &middot; 6:00 to 8:00 PM</p>
+        <h3>Watch Night Service</h3>
+        <p class="what">The Georgetown Fellowship of Churches invites you to welcome the new year in worship, hosted here at Saving Grace. Theme: A Christian Watch Night, Mark 13:1-37.</p>
+        <p class="where">Saving Grace &middot; 411 S. College St.</p>
+        <div class="acts"><a class="btn btn-solid" href="#visit">Get directions</a><a href="events/watch-night.jpg" target="_blank" rel="noopener">View the flyer</a></div>
+      </article>
     </div>
   </div>
 </section>
@@ -1056,6 +1097,9 @@ a.cal-ev:hover{text-decoration:underline}
     weekly:[{dow:0,time:'11:00 AM',title:'Worship Service'},{dow:3,time:'7:00 PM',title:'Bible Study',link:'https://us06web.zoom.us/j/86260749403?pwd=7Yjl9aKcjTDphFI6qyY42qyA7enDAC.1',linkText:'Join on Zoom'},{dow:4,time:'7:00 PM',title:'F.A.R.M.'}],
     filter:'All'
   };
+  (function(){var g=document.getElementById('feat-grid');if(!g)return;var n=new Date(),k=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2),left=0;
+    [].forEach.call(g.children,function(c){if(c.getAttribute('data-until')<k)c.hidden=true;else left++});
+    if(!left)document.getElementById('events').hidden=true;else if(left===1)g.className+=' one';})();
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
