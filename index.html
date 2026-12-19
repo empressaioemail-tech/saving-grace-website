@@ -1052,7 +1052,7 @@ a.cal-ev:hover{text-decoration:underline}
       {id:16,cat:'Announcement',title:'Sample announcement',body:'Church wide notices from staff appear here.',by:'Church office',status:'live'},
       {id:17,cat:'Service',title:'Sample post waiting for review',body:'This one has not been approved yet, so the public does not see it.',by:'Sample member',status:'pending'}
     ],
-    events:[{id:21,date:'2026-12-13',time:'3:00 PM',title:'20th Anniversary Service',special:true}],
+    events:[{id:21,date:'2026-12-13',time:'3:00 PM',title:'20th Anniversary Service',special:true},{id:22,date:'2026-12-20',time:'11:00 AM',title:'Christmas Coco Wonderland (Kids)',special:true},{id:23,date:'2026-12-31',time:'6:00 PM',end:'8:00 PM',title:'Watch Night Service',special:true}],
     weekly:[{dow:0,time:'11:00 AM',title:'Worship Service'},{dow:3,time:'7:00 PM',title:'Bible Study',link:'https://us06web.zoom.us/j/86260749403?pwd=7Yjl9aKcjTDphFI6qyY42qyA7enDAC.1',linkText:'Join on Zoom'},{dow:4,time:'7:00 PM',title:'F.A.R.M.'}],
     filter:'All'
   };
@@ -1076,12 +1076,12 @@ a.cal-ev:hover{text-decoration:underline}
       g.appendChild(cell);
     }
     var up=$('cal-upcoming');up.textContent='';var n=0;
-    for(var j=0;j<120&&n<6;j++){
+    for(var j=0;j<120&&n<8;j++){
       var dd=new Date(today);dd.setDate(today.getDate()+j);
-      eventsOn(dd).forEach(function(e){if(n>=6)return;n++;
+      eventsOn(dd).forEach(function(e){if(n>=8)return;n++;
         up.appendChild(h('div',{class:'up-item'},[
           h('div',{class:'up-date'},[h('span',{text:MONTHS[dd.getMonth()].slice(0,3)}),h('b',{text:String(dd.getDate())})]),
-          h('div',null,[h('h4',{text:e.title}),h('p',{text:DOW[dd.getDay()]+' at '+e.time}),e.link?h('a',{class:'zoom',href:e.link,target:'_blank',rel:'noopener',text:e.linkText}):null])]));
+          h('div',null,[h('h4',{text:e.title}),h('p',{text:DOW[dd.getDay()]+' at '+e.time+(e.end?' to '+e.end:'')}),e.link?h('a',{class:'zoom',href:e.link,target:'_blank',rel:'noopener',text:e.linkText}):null])]));
       });
     }
   }
